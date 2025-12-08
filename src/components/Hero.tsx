@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
@@ -36,13 +37,15 @@ const Hero = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 animate-fade-up-delay-3">
-            <Button variant="hero" size="xl" className="w-full sm:w-auto group">
-              <Zap className="w-5 h-5" />
-              Start Writing Free
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <Button variant="hero" size="xl" className="w-full sm:w-auto group" asChild>
+              <Link to="/editor">
+                <Zap className="w-5 h-5" />
+                Start Writing Free
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </Button>
-            <Button variant="hero-outline" size="xl" className="w-full sm:w-auto">
-              Explore AI Tools
+            <Button variant="hero-outline" size="xl" className="w-full sm:w-auto" asChild>
+              <a href="#tools">Explore AI Tools</a>
             </Button>
           </div>
 
