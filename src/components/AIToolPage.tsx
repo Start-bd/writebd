@@ -169,10 +169,28 @@ const AIToolPage = ({
     abortControllerRef.current?.abort();
   };
 
+  const escapeHtml = (text: string): string => {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  };
+
   const copyToClipboard = async () => {
     if (!content) return;
-    await navigator.clipboard.writeText(content);
-    toast({ title: isBangla ? "কপি করা হয়েছে!" : "Copied to clipboard!" });
+    
+    try {
+      await navigator.clipboard.writeText(content);
+      toast({
+        title: isBangla ? "কপি হয়েছে!" : "Copied!",
+        description: isBangla ? "কন্টেন্ট ক্লিপবোর্ডে কপি করা হয়েছে।" : "Content has been copied to clipboard.",
+      });
+    } catch (err) {
+      toast({
+        title: isBangla ? "কপি ব্যর্থ" : "Copy failed",
+        description: isBangla ? "অনুগ্রহ করে ম্যানুয়ালি কপি করুন।" : "Please copy manually.",
+        variant: "destructive",
+      });
+    }
   };
 
   const exportToPDF = () => {
