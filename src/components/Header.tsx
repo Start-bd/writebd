@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck } from "lucide-react";
+import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -15,6 +15,14 @@ const toolsMenu = [
   { label: "Assignment Helper", labelBn: "অ্যাসাইনমেন্ট হেল্পার", href: "/tools/assignment-helper", icon: GraduationCap },
   { label: "CV & Resume", labelBn: "সিভি ও রেজিউমে", href: "/tools/cv-resume", icon: FileUser },
   { label: "Grammar Checker", labelBn: "ব্যাকরণ পরীক্ষক", href: "/tools/grammar-checker", icon: SpellCheck },
+];
+
+const resourcesMenu = [
+  { label: "Templates", labelBn: "টেমপ্লেট", href: "/resources/templates", icon: FileText },
+  { label: "Blog", labelBn: "ব্লগ", href: "/resources/blog", icon: Newspaper },
+  { label: "Writing Tips", labelBn: "লেখার টিপস", href: "/resources/writing-tips", icon: Lightbulb },
+  { label: "SEO Guide", labelBn: "SEO গাইড", href: "/resources/seo-guide", icon: Search },
+  { label: "Freelancing BD", labelBn: "ফ্রিল্যান্সিং BD", href: "/resources/freelancing-bd", icon: Briefcase },
 ];
 
 const Header = () => {
@@ -55,14 +63,27 @@ const Header = () => {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Link to="/templates" className="text-muted-foreground hover:text-primary transition-colors font-medium">
-              Templates
-            </Link>
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-colors font-medium">
+                Resources
+                <ChevronDown className="w-4 h-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                {resourcesMenu.map((resource) => (
+                  <DropdownMenuItem key={resource.href} asChild>
+                    <Link to={resource.href} className="flex items-center gap-3 cursor-pointer">
+                      <resource.icon className="w-4 h-4 text-primary" />
+                      <div>
+                        <div className="font-medium">{resource.label}</div>
+                        <div className="text-xs text-muted-foreground">{resource.labelBn}</div>
+                      </div>
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Link to="/pricing" className="text-muted-foreground hover:text-primary transition-colors font-medium">
               Pricing
-            </Link>
-            <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors font-medium">
-              Blog
             </Link>
           </nav>
 
@@ -107,26 +128,29 @@ const Header = () => {
                   ))}
                 </div>
               </div>
-              <Link 
-                to="/templates" 
-                className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Templates
-              </Link>
+              {/* Resources Submenu */}
+              <div className="py-2">
+                <span className="text-muted-foreground font-medium mb-2 block">Resources</span>
+                <div className="pl-4 space-y-2">
+                  {resourcesMenu.map((resource) => (
+                    <Link
+                      key={resource.href}
+                      to={resource.href}
+                      className="flex items-center gap-3 py-1 text-muted-foreground hover:text-primary transition-colors"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <resource.icon className="w-4 h-4 text-primary" />
+                      <span>{resource.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
               <Link 
                 to="/pricing" 
                 className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Pricing
-              </Link>
-              <Link 
-                to="/blog" 
-                className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Blog
               </Link>
               <div className="flex flex-col gap-2 pt-3 border-t border-border/50">
                 <Button variant="ghost" className="justify-center">
