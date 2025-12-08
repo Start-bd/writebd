@@ -10,6 +10,11 @@ import EssayWriter from "./pages/tools/EssayWriter";
 import AssignmentHelper from "./pages/tools/AssignmentHelper";
 import CVResume from "./pages/tools/CVResume";
 import GrammarChecker from "./pages/tools/GrammarChecker";
+import Templates from "./pages/resources/Templates";
+import Blog from "./pages/resources/Blog";
+import WritingTips from "./pages/resources/WritingTips";
+import SEOGuide from "./pages/resources/SEOGuide";
+import FreelancingBD from "./pages/resources/FreelancingBD";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +33,11 @@ const App = () => (
           <Route path="/tools/assignment-helper" element={<AssignmentHelper />} />
           <Route path="/tools/cv-resume" element={<CVResume />} />
           <Route path="/tools/grammar-checker" element={<GrammarChecker />} />
+          <Route path="/resources/templates" element={<Templates />} />
+          <Route path="/resources/blog" element={<Blog />} />
+          <Route path="/resources/writing-tips" element={<WritingTips />} />
+          <Route path="/resources/seo-guide" element={<SEOGuide />} />
+          <Route path="/resources/freelancing-bd" element={<FreelancingBD />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
