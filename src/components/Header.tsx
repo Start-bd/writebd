@@ -1,7 +1,21 @@
 import { Button } from "@/components/ui/button";
-import { Pen, Menu, X } from "lucide-react";
+import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const toolsMenu = [
+  { label: "Blog Writer", labelBn: "ব্লগ রাইটার", href: "/tools/blog-writer", icon: PenLine },
+  { label: "Essay Writer", labelBn: "প্রবন্ধ লেখক", href: "/tools/essay-writer", icon: BookOpen },
+  { label: "Assignment Helper", labelBn: "অ্যাসাইনমেন্ট হেল্পার", href: "/tools/assignment-helper", icon: GraduationCap },
+  { label: "CV & Resume", labelBn: "সিভি ও রেজিউমে", href: "/tools/cv-resume", icon: FileUser },
+  { label: "Grammar Checker", labelBn: "ব্যাকরণ পরীক্ষক", href: "/tools/grammar-checker", icon: SpellCheck },
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -11,29 +25,45 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2 group">
+          <Link to="/" className="flex items-center gap-2 group">
             <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
               <Pen className="w-5 h-5 text-primary-foreground" />
             </div>
             <span className="text-xl font-bold text-foreground">
               Write<span className="text-primary">BD</span>
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#tools" className="text-muted-foreground hover:text-primary transition-colors font-medium">
-              Tools
-            </a>
-            <a href="#templates" className="text-muted-foreground hover:text-primary transition-colors font-medium">
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-colors font-medium">
+                Tools
+                <ChevronDown className="w-4 h-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                {toolsMenu.map((tool) => (
+                  <DropdownMenuItem key={tool.href} asChild>
+                    <Link to={tool.href} className="flex items-center gap-3 cursor-pointer">
+                      <tool.icon className="w-4 h-4 text-primary" />
+                      <div>
+                        <div className="font-medium">{tool.label}</div>
+                        <div className="text-xs text-muted-foreground">{tool.labelBn}</div>
+                      </div>
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Link to="/templates" className="text-muted-foreground hover:text-primary transition-colors font-medium">
               Templates
-            </a>
-            <a href="#pricing" className="text-muted-foreground hover:text-primary transition-colors font-medium">
+            </Link>
+            <Link to="/pricing" className="text-muted-foreground hover:text-primary transition-colors font-medium">
               Pricing
-            </a>
-            <a href="#blog" className="text-muted-foreground hover:text-primary transition-colors font-medium">
+            </Link>
+            <Link to="/blog" className="text-muted-foreground hover:text-primary transition-colors font-medium">
               Blog
-            </a>
+            </Link>
           </nav>
 
           {/* Desktop CTA */}
@@ -60,24 +90,50 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-border/50 animate-fade-up">
             <nav className="flex flex-col gap-3">
-              <a href="#tools" className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium">
-                Tools
-              </a>
-              <a href="#templates" className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium">
+              {/* Tools Submenu */}
+              <div className="py-2">
+                <span className="text-muted-foreground font-medium mb-2 block">Tools</span>
+                <div className="pl-4 space-y-2">
+                  {toolsMenu.map((tool) => (
+                    <Link
+                      key={tool.href}
+                      to={tool.href}
+                      className="flex items-center gap-3 py-1 text-muted-foreground hover:text-primary transition-colors"
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      <tool.icon className="w-4 h-4 text-primary" />
+                      <span>{tool.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <Link 
+                to="/templates" 
+                className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 Templates
-              </a>
-              <a href="#pricing" className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium">
+              </Link>
+              <Link 
+                to="/pricing" 
+                className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 Pricing
-              </a>
-              <a href="#blog" className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium">
+              </Link>
+              <Link 
+                to="/blog" 
+                className="py-2 text-muted-foreground hover:text-primary transition-colors font-medium"
+                onClick={() => setIsMenuOpen(false)}
+              >
                 Blog
-              </a>
+              </Link>
               <div className="flex flex-col gap-2 pt-3 border-t border-border/50">
                 <Button variant="ghost" className="justify-center">
                   Log in
                 </Button>
-                <Button variant="hero" className="justify-center">
-                  Start Writing Free
+                <Button variant="hero" className="justify-center" asChild>
+                  <Link to="/editor" onClick={() => setIsMenuOpen(false)}>Start Writing Free</Link>
                 </Button>
               </div>
             </nav>

@@ -19,24 +19,30 @@ import {
   FileText,
   Trash2,
   RotateCcw,
+  Languages,
 } from "lucide-react";
 
 const tones = [
-  { value: "formal", label: "Formal", description: "Professional & polished" },
-  { value: "casual", label: "Casual", description: "Relaxed & conversational" },
-  { value: "friendly", label: "Friendly", description: "Warm & approachable" },
-  { value: "academic", label: "Academic", description: "Scholarly & objective" },
-  { value: "creative", label: "Creative", description: "Expressive & vivid" },
+  { value: "formal", label: "Formal", labelBn: "ফর্মাল", description: "Professional & polished", descriptionBn: "পেশাদার ও পরিমার্জিত" },
+  { value: "casual", label: "Casual", labelBn: "ক্যাজুয়াল", description: "Relaxed & conversational", descriptionBn: "স্বাভাবিক ও কথোপকথনমূলক" },
+  { value: "friendly", label: "Friendly", labelBn: "বন্ধুত্বপূর্ণ", description: "Warm & approachable", descriptionBn: "উষ্ণ ও সহজগম্য" },
+  { value: "academic", label: "Academic", labelBn: "একাডেমিক", description: "Scholarly & objective", descriptionBn: "পাণ্ডিত্যপূর্ণ ও বস্তুনিষ্ঠ" },
+  { value: "creative", label: "Creative", labelBn: "সৃজনশীল", description: "Expressive & vivid", descriptionBn: "অভিব্যক্তিপূর্ণ ও প্রাণবন্ত" },
 ];
 
 const contentTypes = [
-  { value: "blog", label: "Blog Post" },
-  { value: "essay", label: "Essay" },
-  { value: "article", label: "Article" },
-  { value: "story", label: "Story" },
-  { value: "email", label: "Email" },
-  { value: "social", label: "Social Post" },
-  { value: "general", label: "General" },
+  { value: "blog", label: "Blog Post", labelBn: "ব্লগ পোস্ট" },
+  { value: "essay", label: "Essay", labelBn: "প্রবন্ধ" },
+  { value: "article", label: "Article", labelBn: "আর্টিকেল" },
+  { value: "story", label: "Story", labelBn: "গল্প" },
+  { value: "email", label: "Email", labelBn: "ইমেইল" },
+  { value: "social", label: "Social Post", labelBn: "সোশ্যাল পোস্ট" },
+  { value: "general", label: "General", labelBn: "সাধারণ" },
+];
+
+const languages = [
+  { value: "en", label: "English" },
+  { value: "bn", label: "বাংলা" },
 ];
 
 const Editor = () => {
@@ -45,17 +51,19 @@ const Editor = () => {
   const [content, setContent] = useState("");
   const [tone, setTone] = useState("formal");
   const [contentType, setContentType] = useState("general");
+  const [language, setLanguage] = useState("en");
   const [isGenerating, setIsGenerating] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
+  const isBangla = language === "bn";
   const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0;
   const charCount = content.length;
 
   const generateContent = async () => {
     if (!prompt.trim()) {
       toast({
-        title: "Please enter a prompt",
-        description: "Describe what you want to write about.",
+        title: isBangla ? "প্রম্পট লিখুন" : "Please enter a prompt",
+        description: isBangla ? "আপনি কী লিখতে চান তা বর্ণনা করুন।" : "Describe what you want to write about.",
         variant: "destructive",
       });
       return;
@@ -64,6 +72,10 @@ const Editor = () => {
     setIsGenerating(true);
     setContent("");
     abortControllerRef.current = new AbortController();
+
+    const languageInstruction = isBangla 
+      ? "Please respond entirely in Bengali (বাংলা). Use proper Bengali script and grammar."
+      : "Please respond in English.";
 
     try {
       const response = await fetch(
@@ -74,7 +86,11 @@ const Editor = () => {
             "Content-Type": "application/json",
             Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
           },
-          body: JSON.stringify({ prompt, tone, type: contentType }),
+          body: JSON.stringify({ 
+            prompt: `${languageInstruction}\n\n${prompt}`, 
+            tone, 
+            type: contentType 
+          }),
           signal: abortControllerRef.current.signal,
         }
       );
@@ -120,17 +136,17 @@ const Editor = () => {
       }
 
       toast({
-        title: "Content generated!",
-        description: `${wordCount} words created successfully.`,
+        title: isBangla ? "কন্টেন্ট তৈরি হয়েছে!" : "Content generated!",
+        description: isBangla ? `${wordCount} শব্দ সফলভাবে তৈরি হয়েছে।` : `${wordCount} words created successfully.`,
       });
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") {
-        toast({ title: "Generation cancelled" });
+        toast({ title: isBangla ? "জেনারেশন বাতিল করা হয়েছে" : "Generation cancelled" });
       } else {
         console.error("Generation error:", error);
         toast({
-          title: "Generation failed",
-          description: error instanceof Error ? error.message : "Please try again.",
+          title: isBangla ? "জেনারেশন ব্যর্থ হয়েছে" : "Generation failed",
+          description: error instanceof Error ? error.message : (isBangla ? "আবার চেষ্টা করুন।" : "Please try again."),
           variant: "destructive",
         });
       }
@@ -146,7 +162,7 @@ const Editor = () => {
   const copyToClipboard = async () => {
     if (!content) return;
     await navigator.clipboard.writeText(content);
-    toast({ title: "Copied to clipboard!" });
+    toast({ title: isBangla ? "কপি করা হয়েছে!" : "Copied to clipboard!" });
   };
 
   const exportToPDF = () => {
@@ -155,8 +171,8 @@ const Editor = () => {
     const printWindow = window.open("", "_blank");
     if (!printWindow) {
       toast({
-        title: "Popup blocked",
-        description: "Please allow popups to export PDF.",
+        title: isBangla ? "পপআপ ব্লক করা হয়েছে" : "Popup blocked",
+        description: isBangla ? "PDF এক্সপোর্ট করতে পপআপ অনুমতি দিন।" : "Please allow popups to export PDF.",
         variant: "destructive",
       });
       return;
@@ -169,7 +185,7 @@ const Editor = () => {
           <title>WriteBD Export</title>
           <style>
             body {
-              font-family: 'Georgia', serif;
+              font-family: ${isBangla ? "'Noto Sans Bengali', 'Kalpurush'" : "'Georgia'"}, serif;
               max-width: 800px;
               margin: 40px auto;
               padding: 20px;
@@ -197,7 +213,7 @@ const Editor = () => {
         <body>
           <div class="header">
             <h1>WriteBD</h1>
-            <p class="meta">${new Date().toLocaleDateString()} | ${wordCount} words</p>
+            <p class="meta">${new Date().toLocaleDateString()} | ${wordCount} ${isBangla ? "শব্দ" : "words"}</p>
           </div>
           <div>${content.replace(/\n/g, "<br>")}</div>
         </body>
@@ -221,10 +237,12 @@ const Editor = () => {
           {/* Page Header */}
           <div className="text-center mb-8">
             <h1 className="text-3xl md:text-4xl font-bold mb-2">
-              AI Writing <span className="gradient-text">Editor</span>
+              {isBangla ? "AI লেখার" : "AI Writing"} <span className="gradient-text">{isBangla ? "এডিটর" : "Editor"}</span>
             </h1>
             <p className="text-muted-foreground">
-              Describe what you want to write, and let AI create it for you.
+              {isBangla 
+                ? "আপনি কী লিখতে চান তা বর্ণনা করুন, AI আপনার জন্য তৈরি করবে।" 
+                : "Describe what you want to write, and let AI create it for you."}
             </p>
           </div>
 
@@ -232,13 +250,32 @@ const Editor = () => {
             {/* Input Panel */}
             <div className="space-y-4">
               <div className="p-6 rounded-xl bg-card border border-border">
-                <h2 className="font-semibold text-lg mb-4 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-primary" />
-                  Your Prompt
-                </h2>
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-semibold text-lg flex items-center gap-2">
+                    <FileText className="w-5 h-5 text-primary" />
+                    {isBangla ? "আপনার প্রম্পট" : "Your Prompt"}
+                  </h2>
+                  
+                  {/* Language Selector */}
+                  <Select value={language} onValueChange={setLanguage}>
+                    <SelectTrigger className="w-[130px]">
+                      <Languages className="w-4 h-4 mr-2" />
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {languages.map((lang) => (
+                        <SelectItem key={lang.value} value={lang.value}>
+                          {lang.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
 
                 <Textarea
-                  placeholder="Describe what you want to write... e.g., 'Write a blog post about the benefits of learning programming in Bangladesh' or 'বাংলাদেশের প্রযুক্তি খাত নিয়ে একটি প্রবন্ধ লিখুন'"
+                  placeholder={isBangla 
+                    ? "আপনি কী লিখতে চান তা বর্ণনা করুন... যেমন: 'বাংলাদেশে প্রোগ্রামিং শেখার সুবিধা নিয়ে একটি ব্লগ পোস্ট লিখুন'" 
+                    : "Describe what you want to write... e.g., 'Write a blog post about the benefits of learning programming in Bangladesh'"}
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   className="min-h-[150px] resize-none mb-4"
@@ -247,7 +284,7 @@ const Editor = () => {
                 <div className="grid sm:grid-cols-2 gap-4 mb-4">
                   <div>
                     <label className="text-sm font-medium text-muted-foreground mb-2 block">
-                      Tone
+                      {isBangla ? "টোন" : "Tone"}
                     </label>
                     <Select value={tone} onValueChange={setTone}>
                       <SelectTrigger>
@@ -257,9 +294,9 @@ const Editor = () => {
                         {tones.map((t) => (
                           <SelectItem key={t.value} value={t.value}>
                             <div className="flex flex-col">
-                              <span>{t.label}</span>
+                              <span>{isBangla ? t.labelBn : t.label}</span>
                               <span className="text-xs text-muted-foreground">
-                                {t.description}
+                                {isBangla ? t.descriptionBn : t.description}
                               </span>
                             </div>
                           </SelectItem>
@@ -270,7 +307,7 @@ const Editor = () => {
 
                   <div>
                     <label className="text-sm font-medium text-muted-foreground mb-2 block">
-                      Content Type
+                      {isBangla ? "কন্টেন্ট টাইপ" : "Content Type"}
                     </label>
                     <Select value={contentType} onValueChange={setContentType}>
                       <SelectTrigger>
@@ -279,7 +316,7 @@ const Editor = () => {
                       <SelectContent>
                         {contentTypes.map((ct) => (
                           <SelectItem key={ct.value} value={ct.value}>
-                            {ct.label}
+                            {isBangla ? ct.labelBn : ct.label}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -294,7 +331,7 @@ const Editor = () => {
                     onClick={stopGeneration}
                   >
                     <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                    Stop Generating
+                    {isBangla ? "থামান" : "Stop Generating"}
                   </Button>
                 ) : (
                   <Button
@@ -304,7 +341,7 @@ const Editor = () => {
                     disabled={!prompt.trim()}
                   >
                     <Wand2 className="w-4 h-4 mr-2" />
-                    Generate Content
+                    {isBangla ? "কন্টেন্ট তৈরি করুন" : "Generate Content"}
                   </Button>
                 )}
               </div>
@@ -314,16 +351,18 @@ const Editor = () => {
             <div className="space-y-4">
               <div className="p-6 rounded-xl bg-card border border-border h-full flex flex-col">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-semibold text-lg">Generated Content</h2>
+                  <h2 className="font-semibold text-lg">
+                    {isBangla ? "তৈরি করা কন্টেন্ট" : "Generated Content"}
+                  </h2>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <span>{wordCount} words</span>
+                    <span>{wordCount} {isBangla ? "শব্দ" : "words"}</span>
                     <span className="text-border">|</span>
-                    <span>{charCount} chars</span>
+                    <span>{charCount} {isBangla ? "অক্ষর" : "chars"}</span>
                   </div>
                 </div>
 
                 <Textarea
-                  placeholder="Your AI-generated content will appear here..."
+                  placeholder={isBangla ? "আপনার AI-তৈরি কন্টেন্ট এখানে দেখা যাবে..." : "Your AI-generated content will appear here..."}
                   value={content}
                   onChange={(e) => setContent(e.target.value)}
                   className="flex-1 min-h-[300px] resize-none mb-4 font-serif text-base leading-relaxed"
@@ -337,7 +376,7 @@ const Editor = () => {
                     disabled={!content}
                   >
                     <Copy className="w-4 h-4 mr-2" />
-                    Copy
+                    {isBangla ? "কপি" : "Copy"}
                   </Button>
                   <Button
                     variant="outline"
@@ -346,7 +385,7 @@ const Editor = () => {
                     disabled={!content}
                   >
                     <FileDown className="w-4 h-4 mr-2" />
-                    Export PDF
+                    {isBangla ? "PDF এক্সপোর্ট" : "Export PDF"}
                   </Button>
                   <Button
                     variant="ghost"
@@ -355,7 +394,7 @@ const Editor = () => {
                     disabled={!prompt.trim() || isGenerating}
                   >
                     <RotateCcw className="w-4 h-4 mr-2" />
-                    Regenerate
+                    {isBangla ? "পুনরায় তৈরি" : "Regenerate"}
                   </Button>
                   <Button
                     variant="ghost"
@@ -364,7 +403,7 @@ const Editor = () => {
                     disabled={!content && !prompt}
                   >
                     <Trash2 className="w-4 h-4 mr-2" />
-                    Clear
+                    {isBangla ? "মুছুন" : "Clear"}
                   </Button>
                 </div>
               </div>

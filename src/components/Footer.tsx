@@ -1,4 +1,5 @@
 import { Pen, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const footerLinks = {
   tools: [
@@ -42,14 +43,14 @@ const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
-            <a href="/" className="flex items-center gap-2 mb-4">
+            <Link to="/" className="flex items-center gap-2 mb-4">
               <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
                 <Pen className="w-5 h-5 text-primary-foreground" />
               </div>
               <span className="text-xl font-bold text-background">
                 Write<span className="text-primary">BD</span>
               </span>
-            </a>
+            </Link>
             <p className="text-sm text-background/60 mb-4">
               Bangladesh's AI-powered writing platform for students, creators & businesses.
             </p>
@@ -73,9 +74,9 @@ const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.tools.map((link, index) => (
                 <li key={index}>
-                  <a href={link.href} className="text-sm hover:text-primary transition-colors">
+                  <Link to={link.href} className="text-sm hover:text-primary transition-colors">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -87,9 +88,9 @@ const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.resources.map((link, index) => (
                 <li key={index}>
-                  <a href={link.href} className="text-sm hover:text-primary transition-colors">
+                  <Link to={link.href} className="text-sm hover:text-primary transition-colors">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -101,9 +102,9 @@ const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.company.map((link, index) => (
                 <li key={index}>
-                  <a href={link.href} className="text-sm hover:text-primary transition-colors">
+                  <Link to={link.href} className="text-sm hover:text-primary transition-colors">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -115,9 +116,9 @@ const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.legal.map((link, index) => (
                 <li key={index}>
-                  <a href={link.href} className="text-sm hover:text-primary transition-colors">
+                  <Link to={link.href} className="text-sm hover:text-primary transition-colors">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
