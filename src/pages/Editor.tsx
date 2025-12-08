@@ -233,7 +233,7 @@ const Editor = () => {
             <h1>WriteBD</h1>
             <p class="meta">${new Date().toLocaleDateString()} | ${wordCount} ${isBangla ? "শব্দ" : "words"}</p>
           </div>
-          <div>${content.replace(/\n/g, "<br>")}</div>
+          <div>${escapeHtml(content).replace(/\n/g, "<br>")}</div>
         </body>
       </html>
     `);
