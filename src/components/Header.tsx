@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Pen, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -40,8 +41,8 @@ const Header = () => {
             <Button variant="ghost" size="sm">
               Log in
             </Button>
-            <Button variant="hero" size="sm">
-              Start Writing Free
+            <Button variant="hero" size="sm" asChild>
+              <Link to="/editor">Start Writing Free</Link>
             </Button>
           </div>
 
