@@ -15,6 +15,13 @@ import Blog from "./pages/resources/Blog";
 import WritingTips from "./pages/resources/WritingTips";
 import SEOGuide from "./pages/resources/SEOGuide";
 import FreelancingBD from "./pages/resources/FreelancingBD";
+import About from "./pages/company/About";
+import Pricing from "./pages/company/Pricing";
+import Contact from "./pages/company/Contact";
+import Careers from "./pages/company/Careers";
+import Privacy from "./pages/legal/Privacy";
+import Terms from "./pages/legal/Terms";
+import Refund from "./pages/legal/Refund";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +45,13 @@ const App = () => (
           <Route path="/resources/writing-tips" element={<WritingTips />} />
           <Route path="/resources/seo-guide" element={<SEOGuide />} />
           <Route path="/resources/freelancing-bd" element={<FreelancingBD />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/careers" element={<Careers />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/refund" element={<Refund />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
