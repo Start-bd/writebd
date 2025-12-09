@@ -1,12 +1,14 @@
 import { Button } from "@/components/ui/button";
-import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase } from "lucide-react";
+import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase, LogOut, User } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 
 const toolsMenu = [
@@ -27,6 +29,12 @@ const resourcesMenu = [
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user, signOut, loading } = useAuth();
+
+  const handleSignOut = async () => {
+    await signOut();
+    setIsMenuOpen(false);
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-border/50">
@@ -89,9 +97,32 @@ const Header = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="ghost" size="sm">
-              Log in
-            </Button>
+            {loading ? (
+              <div className="w-20 h-9 bg-muted animate-pulse rounded-md" />
+            ) : user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="gap-2">
+                    <User className="w-4 h-4" />
+                    {user.email?.split('@')[0]}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem className="text-muted-foreground text-sm">
+                    {user.email}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer">
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button variant="ghost" size="sm" asChild>
+                <Link to="/auth">Log in</Link>
+              </Button>
+            )}
             <Button variant="hero" size="sm" asChild>
               <Link to="/editor">Start Writing Free</Link>
             </Button>
@@ -153,9 +184,21 @@ const Header = () => {
                 Pricing
               </Link>
               <div className="flex flex-col gap-2 pt-3 border-t border-border/50">
-                <Button variant="ghost" className="justify-center">
-                  Log in
-                </Button>
+                {user ? (
+                  <>
+                    <div className="text-sm text-muted-foreground px-4 py-2">
+                      Signed in as {user.email}
+                    </div>
+                    <Button variant="ghost" className="justify-center" onClick={handleSignOut}>
+                      <LogOut className="w-4 h-4 mr-2" />
+                      Sign Out
+                    </Button>
+                  </>
+                ) : (
+                  <Button variant="ghost" className="justify-center" asChild>
+                    <Link to="/auth" onClick={() => setIsMenuOpen(false)}>Log in</Link>
+                  </Button>
+                )}
                 <Button variant="hero" className="justify-center" asChild>
                   <Link to="/editor" onClick={() => setIsMenuOpen(false)}>Start Writing Free</Link>
                 </Button>
