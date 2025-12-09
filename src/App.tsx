@@ -3,8 +3,10 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "@/hooks/useAuth";
 import Index from "./pages/Index";
 import Editor from "./pages/Editor";
+import Auth from "./pages/Auth";
 import BlogWriter from "./pages/tools/BlogWriter";
 import EssayWriter from "./pages/tools/EssayWriter";
 import AssignmentHelper from "./pages/tools/AssignmentHelper";
@@ -28,35 +30,38 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/editor" element={<Editor />} />
-          <Route path="/tools/blog-writer" element={<BlogWriter />} />
-          <Route path="/tools/essay-writer" element={<EssayWriter />} />
-          <Route path="/tools/assignment-helper" element={<AssignmentHelper />} />
-          <Route path="/tools/cv-resume" element={<CVResume />} />
-          <Route path="/tools/grammar-checker" element={<GrammarChecker />} />
-          <Route path="/resources/templates" element={<Templates />} />
-          <Route path="/resources/blog" element={<Blog />} />
-          <Route path="/resources/writing-tips" element={<WritingTips />} />
-          <Route path="/resources/seo-guide" element={<SEOGuide />} />
-          <Route path="/resources/freelancing-bd" element={<FreelancingBD />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/pricing" element={<Pricing />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/careers" element={<Careers />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="/refund" element={<Refund />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
+    <AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/editor" element={<Editor />} />
+            <Route path="/auth" element={<Auth />} />
+            <Route path="/tools/blog-writer" element={<BlogWriter />} />
+            <Route path="/tools/essay-writer" element={<EssayWriter />} />
+            <Route path="/tools/assignment-helper" element={<AssignmentHelper />} />
+            <Route path="/tools/cv-resume" element={<CVResume />} />
+            <Route path="/tools/grammar-checker" element={<GrammarChecker />} />
+            <Route path="/resources/templates" element={<Templates />} />
+            <Route path="/resources/blog" element={<Blog />} />
+            <Route path="/resources/writing-tips" element={<WritingTips />} />
+            <Route path="/resources/seo-guide" element={<SEOGuide />} />
+            <Route path="/resources/freelancing-bd" element={<FreelancingBD />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/pricing" element={<Pricing />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/careers" element={<Careers />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="/refund" element={<Refund />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AuthProvider>
   </QueryClientProvider>
 );
 
