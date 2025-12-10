@@ -44,6 +44,42 @@ export type Database = {
         }
         Relationships: []
       }
+      generation_history: {
+        Row: {
+          content_type: string
+          created_at: string
+          generated_content: string
+          id: string
+          language: string | null
+          prompt: string
+          tone: string | null
+          user_id: string
+          word_count: number | null
+        }
+        Insert: {
+          content_type: string
+          created_at?: string
+          generated_content: string
+          id?: string
+          language?: string | null
+          prompt: string
+          tone?: string | null
+          user_id: string
+          word_count?: number | null
+        }
+        Update: {
+          content_type?: string
+          created_at?: string
+          generated_content?: string
+          id?: string
+          language?: string | null
+          prompt?: string
+          tone?: string | null
+          user_id?: string
+          word_count?: number | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string

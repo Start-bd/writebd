@@ -9,6 +9,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import {
@@ -58,11 +60,13 @@ const AIToolPage = ({
   tips,
 }: AIToolPageProps) => {
   const { toast } = useToast();
+  const { user } = useAuth();
   const [prompt, setPrompt] = useState("");
   const [content, setContent] = useState("");
   const [tone, setTone] = useState("formal");
   const [language, setLanguage] = useState("en");
   const [isGenerating, setIsGenerating] = useState(false);
+  const currentPromptRef = useRef("");
   const abortControllerRef = useRef<AbortController | null>(null);
 
   const isBangla = language === "bn";
@@ -81,6 +85,7 @@ const AIToolPage = ({
 
     setIsGenerating(true);
     setContent("");
+    currentPromptRef.current = prompt;
     abortControllerRef.current = new AbortController();
 
     const languageInstruction = isBangla 
@@ -142,6 +147,30 @@ const AIToolPage = ({
           } catch {
             // Incomplete JSON
           }
+        }
+      }
+
+      // Save to history if user is logged in
+      if (user) {
+        const finalContent = await new Promise<string>((resolve) => {
+          // Small delay to ensure state is updated
+          setTimeout(() => {
+            const textArea = document.querySelector('textarea[readonly]') as HTMLTextAreaElement;
+            resolve(textArea?.value || "");
+          }, 100);
+        });
+        
+        if (finalContent) {
+          const wordCount = finalContent.trim().split(/\s+/).length;
+          await supabase.from("generation_history").insert({
+            user_id: user.id,
+            content_type: contentType,
+            prompt: currentPromptRef.current,
+            generated_content: finalContent,
+            tone,
+            language,
+            word_count: wordCount,
+          });
         }
       }
 
