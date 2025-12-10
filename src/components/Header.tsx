@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase, LogOut, User } from "lucide-react";
+import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase, LogOut, User, History } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -112,6 +112,13 @@ const Header = () => {
                     {user.email}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link to="/dashboard" className="cursor-pointer">
+                      <History className="w-4 h-4 mr-2" />
+                      Dashboard
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleSignOut} className="text-destructive cursor-pointer">
                     <LogOut className="w-4 h-4 mr-2" />
                     Sign Out
@@ -189,6 +196,12 @@ const Header = () => {
                     <div className="text-sm text-muted-foreground px-4 py-2">
                       Signed in as {user.email}
                     </div>
+                    <Button variant="ghost" className="justify-center" asChild>
+                      <Link to="/dashboard" onClick={() => setIsMenuOpen(false)}>
+                        <History className="w-4 h-4 mr-2" />
+                        Dashboard
+                      </Link>
+                    </Button>
                     <Button variant="ghost" className="justify-center" onClick={handleSignOut}>
                       <LogOut className="w-4 h-4 mr-2" />
                       Sign Out

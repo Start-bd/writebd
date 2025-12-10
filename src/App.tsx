@@ -7,6 +7,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import Index from "./pages/Index";
 import Editor from "./pages/Editor";
 import Auth from "./pages/Auth";
+import Dashboard from "./pages/Dashboard";
 import BlogWriter from "./pages/tools/BlogWriter";
 import EssayWriter from "./pages/tools/EssayWriter";
 import AssignmentHelper from "./pages/tools/AssignmentHelper";
@@ -45,6 +46,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/editor" element={<Editor />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/tools/blog-writer" element={<BlogWriter />} />
             <Route path="/tools/essay-writer" element={<EssayWriter />} />
             <Route path="/tools/assignment-helper" element={<AssignmentHelper />} />
