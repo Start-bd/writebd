@@ -11,10 +11,22 @@ import Footer from '@/components/Footer';
 import { FileText, Loader2 } from 'lucide-react';
 import { z } from 'zod';
 
+const passwordSchema = z.string()
+  .min(8, { message: "Password must be at least 8 characters" })
+  .regex(/[A-Z]/, { message: "Password must contain at least one uppercase letter" })
+  .regex(/[a-z]/, { message: "Password must contain at least one lowercase letter" })
+  .regex(/[0-9]/, { message: "Password must contain at least one number" })
+  .regex(/[^A-Za-z0-9]/, { message: "Password must contain at least one special character" });
+
 const authSchema = z.object({
   email: z.string().trim().email({ message: "Please enter a valid email address" }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters" }),
+  password: passwordSchema,
   displayName: z.string().trim().max(100, { message: "Name must be less than 100 characters" }).optional()
+});
+
+const loginSchema = z.object({
+  email: z.string().trim().email({ message: "Please enter a valid email address" }),
+  password: z.string().min(1, { message: "Password is required" }),
 });
 
 const Auth = () => {
@@ -35,9 +47,22 @@ const Auth = () => {
     }
   }, [user, navigate]);
 
+  const getPasswordStrength = (pwd: string) => {
+    const checks = {
+      length: pwd.length >= 8,
+      uppercase: /[A-Z]/.test(pwd),
+      lowercase: /[a-z]/.test(pwd),
+      number: /[0-9]/.test(pwd),
+      special: /[^A-Za-z0-9]/.test(pwd),
+    };
+    const passed = Object.values(checks).filter(Boolean).length;
+    return { checks, passed };
+  };
+
   const validateForm = () => {
     try {
-      authSchema.parse({ email, password, displayName: isLogin ? undefined : displayName });
+      const schema = isLogin ? loginSchema : authSchema;
+      schema.parse({ email, password, displayName: isLogin ? undefined : displayName });
       setErrors({});
       return true;
     } catch (error) {
@@ -53,6 +78,8 @@ const Auth = () => {
       return false;
     }
   };
+
+  const passwordStrength = getPasswordStrength(password);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -176,6 +203,43 @@ const Auth = () => {
                 />
                 {errors.password && (
                   <p className="text-sm text-destructive">{errors.password}</p>
+                )}
+                {!isLogin && password && (
+                  <div className="space-y-2 text-xs">
+                    <div className="flex gap-1">
+                      {[1, 2, 3, 4, 5].map((i) => (
+                        <div
+                          key={i}
+                          className={`h-1 flex-1 rounded-full transition-colors ${
+                            i <= passwordStrength.passed
+                              ? passwordStrength.passed <= 2
+                                ? 'bg-destructive'
+                                : passwordStrength.passed <= 4
+                                ? 'bg-yellow-500'
+                                : 'bg-green-500'
+                              : 'bg-muted'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <ul className="space-y-0.5 text-muted-foreground">
+                      <li className={passwordStrength.checks.length ? 'text-green-600' : ''}>
+                        {passwordStrength.checks.length ? '✓' : '○'} At least 8 characters
+                      </li>
+                      <li className={passwordStrength.checks.uppercase ? 'text-green-600' : ''}>
+                        {passwordStrength.checks.uppercase ? '✓' : '○'} One uppercase letter
+                      </li>
+                      <li className={passwordStrength.checks.lowercase ? 'text-green-600' : ''}>
+                        {passwordStrength.checks.lowercase ? '✓' : '○'} One lowercase letter
+                      </li>
+                      <li className={passwordStrength.checks.number ? 'text-green-600' : ''}>
+                        {passwordStrength.checks.number ? '✓' : '○'} One number
+                      </li>
+                      <li className={passwordStrength.checks.special ? 'text-green-600' : ''}>
+                        {passwordStrength.checks.special ? '✓' : '○'} One special character
+                      </li>
+                    </ul>
+                  </div>
                 )}
               </div>
               <Button type="submit" className="w-full" disabled={isSubmitting}>
