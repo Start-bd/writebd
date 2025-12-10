@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { 
   FileText, 
   GraduationCap, 
@@ -17,60 +18,70 @@ const tools = [
     title: "Blog Writer",
     description: "SEO-optimized blogs",
     color: "bg-primary/10 text-primary",
+    href: "/tools/blog-writer",
   },
   {
     icon: GraduationCap,
     title: "Essay Writer",
     description: "Academic essays",
     color: "bg-accent/20 text-accent",
+    href: "/tools/essay-writer",
   },
   {
     icon: BookOpen,
     title: "Assignment Helper",
     description: "University tasks",
     color: "bg-green-100 text-green-600",
+    href: "/tools/assignment-helper",
   },
   {
     icon: Feather,
     title: "Story Writer",
     description: "Creative stories",
     color: "bg-purple-100 text-purple-600",
+    href: "/tools/story-writer",
   },
   {
     icon: Mail,
     title: "Email Writer",
     description: "Professional emails",
     color: "bg-orange-100 text-orange-600",
+    href: "/tools/email-writer",
   },
   {
     icon: Briefcase,
     title: "CV & Resume",
     description: "Job applications",
     color: "bg-pink-100 text-pink-600",
+    href: "/tools/cv-resume",
   },
   {
     icon: MessageSquare,
     title: "Social Captions",
     description: "FB, Insta posts",
     color: "bg-cyan-100 text-cyan-600",
+    href: "/tools/social-captions",
   },
   {
     icon: Languages,
     title: "Translator",
     description: "Bangla ↔ English",
     color: "bg-amber-100 text-amber-600",
+    href: "/tools/translator",
   },
   {
     icon: CheckCircle,
     title: "Grammar Check",
     description: "Error-free writing",
     color: "bg-emerald-100 text-emerald-600",
+    href: "/tools/grammar-checker",
   },
   {
     icon: Newspaper,
     title: "Article Writer",
     description: "News & features",
     color: "bg-indigo-100 text-indigo-600",
+    href: "/tools/article-writer",
   },
 ];
 
@@ -91,8 +102,9 @@ const ToolsSection = () => {
         <div className="relative">
           <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
             {tools.map((tool, index) => (
-              <button
+              <Link
                 key={index}
+                to={tool.href}
                 className="flex-shrink-0 snap-start group"
                 style={{ animationDelay: `${index * 0.05}s` }}
               >
@@ -103,7 +115,7 @@ const ToolsSection = () => {
                   <h3 className="font-semibold text-foreground mb-1">{tool.title}</h3>
                   <p className="text-sm text-muted-foreground">{tool.description}</p>
                 </div>
-              </button>
+              </Link>
             ))}
           </div>
 

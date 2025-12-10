@@ -12,6 +12,11 @@ import EssayWriter from "./pages/tools/EssayWriter";
 import AssignmentHelper from "./pages/tools/AssignmentHelper";
 import CVResume from "./pages/tools/CVResume";
 import GrammarChecker from "./pages/tools/GrammarChecker";
+import StoryWriter from "./pages/tools/StoryWriter";
+import EmailWriter from "./pages/tools/EmailWriter";
+import SocialCaptions from "./pages/tools/SocialCaptions";
+import Translator from "./pages/tools/Translator";
+import ArticleWriter from "./pages/tools/ArticleWriter";
 import Templates from "./pages/resources/Templates";
 import Blog from "./pages/resources/Blog";
 import WritingTips from "./pages/resources/WritingTips";
@@ -45,6 +50,11 @@ const App = () => (
             <Route path="/tools/assignment-helper" element={<AssignmentHelper />} />
             <Route path="/tools/cv-resume" element={<CVResume />} />
             <Route path="/tools/grammar-checker" element={<GrammarChecker />} />
+            <Route path="/tools/story-writer" element={<StoryWriter />} />
+            <Route path="/tools/email-writer" element={<EmailWriter />} />
+            <Route path="/tools/social-captions" element={<SocialCaptions />} />
+            <Route path="/tools/translator" element={<Translator />} />
+            <Route path="/tools/article-writer" element={<ArticleWriter />} />
             <Route path="/resources/templates" element={<Templates />} />
             <Route path="/resources/blog" element={<Blog />} />
             <Route path="/resources/writing-tips" element={<WritingTips />} />
