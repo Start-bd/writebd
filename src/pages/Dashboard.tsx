@@ -16,8 +16,10 @@ import {
   Clock, 
   User as UserIcon,
   Loader2,
-  AlertCircle
+  AlertCircle,
+  Zap
 } from "lucide-react";
+import { useQuota } from "@/hooks/useQuota";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -58,6 +60,7 @@ const Dashboard = () => {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { used, limit, remaining, resetsInHours } = useQuota();
   const [history, setHistory] = useState<GenerationHistoryItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedItem, setSelectedItem] = useState<GenerationHistoryItem | null>(null);
@@ -174,7 +177,21 @@ const Dashboard = () => {
         </div>
 
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-lg flex items-center gap-2">
+                <Zap className="w-5 h-5 text-primary" />
+                Today's Usage
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-3xl font-bold text-primary">{used}/{limit}</p>
+              <p className="text-sm text-muted-foreground">
+                {remaining} remaining • Resets in {resetsInHours}h
+              </p>
+            </CardContent>
+          </Card>
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center gap-2">

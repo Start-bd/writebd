@@ -2,3 +2,6 @@ project_id = "jhijzdcvudgcuqblszma"
 
 [functions.generate-content]
 verify_jwt = false
+
+[functions.get-quota-status]
+verify_jwt = false
