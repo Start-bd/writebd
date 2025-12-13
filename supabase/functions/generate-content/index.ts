@@ -1,31 +1,13 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-// Simple in-memory rate limiter
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT = 10; // requests per window
-const RATE_WINDOW = 60 * 1000; // 1 minute in milliseconds
-
-function checkRateLimit(clientId: string): boolean {
-  const now = Date.now();
-  const record = rateLimitMap.get(clientId);
-
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(clientId, { count: 1, resetTime: now + RATE_WINDOW });
-    return true;
-  }
-
-  if (record.count >= RATE_LIMIT) {
-    return false;
-  }
-
-  record.count++;
-  return true;
-}
+// Quota constants
+const FREE_DAILY_LIMIT = 10;
 
 const toneInstructions: Record<string, string> = {
   formal: "Write in a formal, professional tone. Use proper grammar, avoid contractions, and maintain a sophisticated vocabulary.",
@@ -35,28 +17,136 @@ const toneInstructions: Record<string, string> = {
   creative: "Write in a creative, expressive tone. Use vivid imagery, metaphors, and engaging storytelling techniques.",
 };
 
+interface QuotaRecord {
+  id: string;
+  generation_count: number;
+}
+
+async function checkAndIncrementQuota(
+  supabaseUrl: string,
+  serviceRoleKey: string,
+  userId: string | null,
+  ipAddress: string
+): Promise<{ allowed: boolean; remaining: number; used: number }> {
+  const supabase = createClient(supabaseUrl, serviceRoleKey);
+  const today = new Date().toISOString().split("T")[0];
+
+  try {
+    // Query current usage - use raw query approach
+    const { data, error: selectError } = await supabase
+      .from("daily_usage_quotas")
+      .select("id, generation_count")
+      .eq("usage_date", today)
+      .eq(userId ? "user_id" : "ip_address", userId || ipAddress)
+      .maybeSingle();
+
+    if (selectError) {
+      console.error("Error checking quota:", selectError);
+      return { allowed: true, remaining: FREE_DAILY_LIMIT, used: 0 };
+    }
+
+    const existing = data as QuotaRecord | null;
+    const currentCount = existing?.generation_count || 0;
+
+    if (currentCount >= FREE_DAILY_LIMIT) {
+      return { allowed: false, remaining: 0, used: currentCount };
+    }
+
+    // Increment or create quota record
+    if (existing) {
+      await supabase
+        .from("daily_usage_quotas")
+        .update({ generation_count: currentCount + 1 })
+        .eq("id", existing.id);
+    } else {
+      const insertData: Record<string, string | number> = {
+        usage_date: today,
+        generation_count: 1,
+      };
+
+      if (userId) {
+        insertData.user_id = userId;
+      } else {
+        insertData.ip_address = ipAddress;
+      }
+
+      await supabase.from("daily_usage_quotas").insert(insertData);
+    }
+
+    return {
+      allowed: true,
+      remaining: FREE_DAILY_LIMIT - currentCount - 1,
+      used: currentCount + 1,
+    };
+  } catch (error) {
+    console.error("Quota check error:", error);
+    return { allowed: true, remaining: FREE_DAILY_LIMIT, used: 0 };
+  }
+}
+
+function extractUserIdFromToken(authHeader: string | null): string | null {
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return null;
+  }
+
+  const token = authHeader.slice(7);
+  
+  const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
+  if (token === anonKey) {
+    return null;
+  }
+
+  try {
+    const parts = token.split(".");
+    if (parts.length !== 3) return null;
+
+    const payload = JSON.parse(atob(parts[1]));
+    return payload.sub || null;
+  } catch {
+    return null;
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    // Get client identifier for rate limiting
-    const clientIp = req.headers.get("x-forwarded-for") || 
-                     req.headers.get("x-real-ip") || 
-                     "unknown";
-    
-    // Check rate limit
-    if (!checkRateLimit(clientIp)) {
-      console.log(`Rate limit exceeded for client: ${clientIp}`);
+    const clientIp =
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      req.headers.get("x-real-ip") ||
+      "unknown";
+
+    const authHeader = req.headers.get("authorization");
+    const userId = extractUserIdFromToken(authHeader);
+
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+    // Check quota
+    const quotaResult = await checkAndIncrementQuota(supabaseUrl, serviceRoleKey, userId, clientIp);
+
+    if (!quotaResult.allowed) {
+      console.log(`Quota exceeded for ${userId ? `user: ${userId}` : `IP: ${clientIp}`}`);
       return new Response(
-        JSON.stringify({ error: "Rate limit exceeded. Please wait a moment before trying again." }),
-        { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          error: "Daily limit reached. You've used all 10 free generations today.",
+          errorBn: "দৈনিক সীমা শেষ। আজ আপনার ১০টি ফ্রি জেনারেশন শেষ হয়েছে।",
+          quotaExceeded: true,
+          used: quotaResult.used,
+          limit: FREE_DAILY_LIMIT,
+          remaining: 0,
+        }),
+        {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        }
       );
     }
 
     const { prompt, tone = "formal", type = "general" } = await req.json();
-    
+
     if (!prompt) {
       return new Response(
         JSON.stringify({ error: "Prompt is required" }),
@@ -71,7 +161,7 @@ serve(async (req) => {
     }
 
     const toneInstruction = toneInstructions[tone] || toneInstructions.formal;
-    
+
     const systemPrompt = `You are WriteBD, an expert AI writing assistant for Bangladesh. You help users create high-quality content in both Bangla and English.
 
 ${toneInstruction}
@@ -84,7 +174,9 @@ Guidelines:
 - If the user writes in Bangla, respond in Bangla
 - Be helpful and provide actionable, useful content`;
 
-    console.log(`Generating ${type} content with ${tone} tone for prompt: ${prompt.substring(0, 100)}...`);
+    console.log(
+      `Generating ${type} content with ${tone} tone. User: ${userId || "anonymous"}, IP: ${clientIp}, Remaining: ${quotaResult.remaining}`
+    );
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -105,7 +197,7 @@ Guidelines:
     if (!response.ok) {
       const errorText = await response.text();
       console.error("AI gateway error:", response.status, errorText);
-      
+
       if (response.status === 429) {
         return new Response(
           JSON.stringify({ error: "Rate limit exceeded. Please try again in a moment." }),
@@ -118,7 +210,7 @@ Guidelines:
           { status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
-      
+
       return new Response(
         JSON.stringify({ error: "Failed to generate content. Please try again." }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -126,7 +218,7 @@ Guidelines:
     }
 
     console.log("Streaming response started");
-    
+
     return new Response(response.body, {
       headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
     });

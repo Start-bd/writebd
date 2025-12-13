@@ -10,9 +10,11 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
+import { useQuota } from "@/hooks/useQuota";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { QuotaDisplay } from "@/components/QuotaDisplay";
 import {
   Wand2,
   Copy,
@@ -60,12 +62,14 @@ const AIToolPage = ({
   tips,
 }: AIToolPageProps) => {
   const { toast } = useToast();
-  const { user } = useAuth();
+  const { user, session } = useAuth();
+  const { remaining, refresh: refreshQuota } = useQuota();
   const [prompt, setPrompt] = useState("");
   const [content, setContent] = useState("");
   const [tone, setTone] = useState("formal");
   const [language, setLanguage] = useState("en");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [quotaExceeded, setQuotaExceeded] = useState(false);
   const currentPromptRef = useRef("");
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -83,6 +87,16 @@ const AIToolPage = ({
       return;
     }
 
+    if (remaining <= 0) {
+      setQuotaExceeded(true);
+      toast({
+        title: isBangla ? "দৈনিক সীমা শেষ" : "Daily limit reached",
+        description: isBangla ? "আজ আপনার ফ্রি জেনারেশন শেষ হয়েছে।" : "You've used all free generations today.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     setIsGenerating(true);
     setContent("");
     currentPromptRef.current = prompt;
@@ -92,15 +106,22 @@ const AIToolPage = ({
       ? "Please respond entirely in Bengali (বাংলা). Use proper Bengali script and grammar."
       : "Please respond in English.";
 
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    
+    if (session?.access_token) {
+      headers.Authorization = `Bearer ${session.access_token}`;
+    } else {
+      headers.Authorization = `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`;
+    }
+
     try {
       const response = await fetch(
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-content`,
         {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-          },
+          headers,
           body: JSON.stringify({ 
             prompt: `${languageInstruction}\n\n${prompt}`, 
             tone, 
@@ -112,6 +133,11 @@ const AIToolPage = ({
 
       if (!response.ok) {
         const errorData = await response.json();
+        if (errorData.quotaExceeded) {
+          setQuotaExceeded(true);
+          refreshQuota();
+          throw new Error(isBangla ? errorData.errorBn : errorData.error);
+        }
         throw new Error(errorData.error || "Failed to generate content");
       }
 
@@ -174,6 +200,7 @@ const AIToolPage = ({
         }
       }
 
+      refreshQuota();
       toast({
         title: isBangla ? "কন্টেন্ট তৈরি হয়েছে!" : "Content generated!",
         description: isBangla ? `${wordCount} শব্দ সফলভাবে তৈরি হয়েছে।` : `${wordCount} words created successfully.`,
@@ -307,6 +334,9 @@ const AIToolPage = ({
           <div className="grid lg:grid-cols-2 gap-6">
             {/* Input Panel */}
             <div className="space-y-4">
+              {/* Quota Display */}
+              <QuotaDisplay isBangla={isBangla} onQuotaExceeded={() => setQuotaExceeded(true)} />
+
               <div className="p-6 rounded-xl bg-card border border-border">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="font-semibold text-lg flex items-center gap-2">
@@ -374,7 +404,7 @@ const AIToolPage = ({
                     variant="hero"
                     className="w-full"
                     onClick={generateContent}
-                    disabled={!prompt.trim()}
+                    disabled={!prompt.trim() || quotaExceeded}
                   >
                     <Wand2 className="w-4 h-4 mr-2" />
                     {isBangla ? "কন্টেন্ট তৈরি করুন" : "Generate Content"}

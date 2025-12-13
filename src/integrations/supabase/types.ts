@@ -44,6 +44,36 @@ export type Database = {
         }
         Relationships: []
       }
+      daily_usage_quotas: {
+        Row: {
+          created_at: string
+          generation_count: number
+          id: string
+          ip_address: string | null
+          updated_at: string
+          usage_date: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          generation_count?: number
+          id?: string
+          ip_address?: string | null
+          updated_at?: string
+          usage_date?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          generation_count?: number
+          id?: string
+          ip_address?: string | null
+          updated_at?: string
+          usage_date?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       generation_history: {
         Row: {
           content_type: string
