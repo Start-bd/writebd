@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -8,8 +8,9 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { FileText, Loader2 } from 'lucide-react';
+import { FileText, Loader2, Mail, CheckCircle2, RefreshCw } from 'lucide-react';
 import { z } from 'zod';
+import { supabase } from '@/integrations/supabase/client';
 
 const passwordSchema = z.string()
   .min(8, { message: "Password must be at least 8 characters" })
@@ -36,16 +37,52 @@ const Auth = () => {
   const [displayName, setDisplayName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string; displayName?: string }>({});
+  const [showVerificationSent, setShowVerificationSent] = useState(false);
+  const [registeredEmail, setRegisteredEmail] = useState('');
+  const [isResending, setIsResending] = useState(false);
+  const [searchParams] = useSearchParams();
   
   const { toast } = useToast();
-  const { user, signIn, signUp } = useAuth();
+  const { user, session } = useAuth();
+  const { signIn, signUp } = useAuth();
   const navigate = useNavigate();
 
+  // Handle email confirmation from URL
   useEffect(() => {
-    if (user) {
+    const handleEmailConfirmation = async () => {
+      const token_hash = searchParams.get('token_hash');
+      const type = searchParams.get('type');
+      
+      if (token_hash && type === 'email') {
+        const { error } = await supabase.auth.verifyOtp({
+          token_hash,
+          type: 'email'
+        });
+        
+        if (error) {
+          toast({
+            title: "Verification Failed",
+            description: "The verification link is invalid or has expired. Please try signing up again.",
+            variant: "destructive"
+          });
+        } else {
+          toast({
+            title: "Email Verified!",
+            description: "Your email has been verified. Welcome to LekhoPro!"
+          });
+          navigate('/');
+        }
+      }
+    };
+    
+    handleEmailConfirmation();
+  }, [searchParams, navigate, toast]);
+
+  useEffect(() => {
+    if (user && session) {
       navigate('/');
     }
-  }, [user, navigate]);
+  }, [user, session, navigate]);
 
   const getPasswordStrength = (pwd: string) => {
     const checks = {
@@ -81,6 +118,36 @@ const Auth = () => {
 
   const passwordStrength = getPasswordStrength(password);
 
+  const handleResendVerification = async () => {
+    if (!registeredEmail) return;
+    
+    setIsResending(true);
+    try {
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: registeredEmail,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth`
+        }
+      });
+      
+      if (error) {
+        toast({
+          title: "Failed to Resend",
+          description: error.message,
+          variant: "destructive"
+        });
+      } else {
+        toast({
+          title: "Email Sent!",
+          description: "A new verification email has been sent to your inbox."
+        });
+      }
+    } finally {
+      setIsResending(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -95,6 +162,8 @@ const Auth = () => {
           let message = error.message;
           if (error.message.includes('Invalid login credentials')) {
             message = 'Invalid email or password. Please try again.';
+          } else if (error.message.includes('Email not confirmed')) {
+            message = 'Please verify your email before logging in. Check your inbox for the verification link.';
           }
           toast({
             title: "Login Failed",
@@ -120,10 +189,9 @@ const Auth = () => {
             variant: "destructive"
           });
         } else {
-          toast({
-            title: "Account Created!",
-            description: "Welcome to LekhoPro! You can now access all features."
-          });
+          // Show verification email sent screen
+          setRegisteredEmail(email);
+          setShowVerificationSent(true);
         }
       }
     } catch (error) {
@@ -136,6 +204,88 @@ const Auth = () => {
       setIsSubmitting(false);
     }
   };
+
+  // Verification email sent screen
+  if (showVerificationSent) {
+    return (
+      <div className="min-h-screen flex flex-col bg-background">
+        <Header />
+        <main className="flex-1 flex items-center justify-center py-12 px-4">
+          <Card className="w-full max-w-md">
+            <CardHeader className="text-center">
+              <div className="flex justify-center mb-4">
+                <div className="p-4 bg-primary/10 rounded-full">
+                  <Mail className="h-10 w-10 text-primary" />
+                </div>
+              </div>
+              <CardTitle className="text-2xl">Check Your Email</CardTitle>
+              <CardDescription className="text-base mt-2">
+                We've sent a verification link to
+              </CardDescription>
+              <p className="font-medium text-foreground mt-1">{registeredEmail}</p>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              <div className="bg-muted/50 rounded-lg p-4 space-y-2">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                  <p className="text-sm text-muted-foreground">
+                    Click the link in the email to verify your account and complete registration.
+                  </p>
+                </div>
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                  <p className="text-sm text-muted-foreground">
+                    The verification link will expire in 24 hours.
+                  </p>
+                </div>
+              </div>
+              
+              <div className="text-center space-y-3">
+                <p className="text-sm text-muted-foreground">
+                  Didn't receive the email? Check your spam folder or
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={handleResendVerification}
+                  disabled={isResending}
+                  className="w-full"
+                >
+                  {isResending ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <RefreshCw className="mr-2 h-4 w-4" />
+                      Resend Verification Email
+                    </>
+                  )}
+                </Button>
+              </div>
+              
+              <div className="text-center pt-4 border-t">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowVerificationSent(false);
+                    setIsLogin(true);
+                    setEmail('');
+                    setPassword('');
+                    setDisplayName('');
+                  }}
+                  className="text-sm text-primary hover:underline"
+                >
+                  Back to Sign In
+                </button>
+              </div>
+            </CardContent>
+          </Card>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
