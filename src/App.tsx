@@ -19,6 +19,7 @@ import EmailWriter from "./pages/tools/EmailWriter";
 import SocialCaptions from "./pages/tools/SocialCaptions";
 import Translator from "./pages/tools/Translator";
 import ArticleWriter from "./pages/tools/ArticleWriter";
+import Resources from "./pages/resources/Resources";
 import Templates from "./pages/resources/Templates";
 import Blog from "./pages/resources/Blog";
 import WritingTips from "./pages/resources/WritingTips";
@@ -59,6 +60,7 @@ const App = () => (
               <Route path="/tools/social-captions" element={<SocialCaptions />} />
               <Route path="/tools/translator" element={<Translator />} />
               <Route path="/tools/article-writer" element={<ArticleWriter />} />
+              <Route path="/resources" element={<Resources />} />
               <Route path="/resources/templates" element={<Templates />} />
               <Route path="/resources/blog" element={<Blog />} />
               <Route path="/resources/writing-tips" element={<WritingTips />} />
