@@ -22,6 +22,7 @@ import ArticleWriter from "./pages/tools/ArticleWriter";
 import Resources from "./pages/resources/Resources";
 import Templates from "./pages/resources/Templates";
 import Blog from "./pages/resources/Blog";
+import BlogPost from "./pages/resources/BlogPost";
 import WritingTips from "./pages/resources/WritingTips";
 import SEOGuide from "./pages/resources/SEOGuide";
 import FreelancingBD from "./pages/resources/FreelancingBD";
@@ -63,6 +64,7 @@ const App = () => (
               <Route path="/resources" element={<Resources />} />
               <Route path="/resources/templates" element={<Templates />} />
               <Route path="/resources/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/resources/writing-tips" element={<WritingTips />} />
               <Route path="/resources/seo-guide" element={<SEOGuide />} />
               <Route path="/resources/freelancing-bd" element={<FreelancingBD />} />
