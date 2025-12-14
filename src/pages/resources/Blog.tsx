@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Clock, User } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+
+const categories = ["All", "SEO", "AI Tools", "Freelancing", "Writing Tips", "Social Media", "Content"];
 
 const blogPosts = [
   {
@@ -81,8 +84,14 @@ const blogPosts = [
 ];
 
 const Blog = () => {
-  const featuredPosts = blogPosts.filter((post) => post.featured);
-  const regularPosts = blogPosts.filter((post) => !post.featured);
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  
+  const filteredPosts = selectedCategory === "All" 
+    ? blogPosts 
+    : blogPosts.filter((post) => post.category === selectedCategory);
+  
+  const featuredPosts = filteredPosts.filter((post) => post.featured);
+  const regularPosts = filteredPosts.filter((post) => !post.featured);
 
   const structuredData = {
     "@context": "https://schema.org",
@@ -242,15 +251,16 @@ const Blog = () => {
 
             {/* Category Filter */}
             <nav aria-label="Blog categories" className="flex flex-wrap justify-center gap-3 mb-12">
-              {["All", "SEO", "AI Tools", "Freelancing", "Writing Tips", "Social Media", "Content"].map((tag) => (
+              {categories.map((category) => (
                 <Button
-                  key={tag}
-                  variant={tag === "All" ? "default" : "outline"}
+                  key={category}
+                  variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
                   className="rounded-full"
-                  aria-pressed={tag === "All"}
+                  aria-pressed={selectedCategory === category}
+                  onClick={() => setSelectedCategory(category)}
                 >
-                  {tag}
+                  {category}
                 </Button>
               ))}
             </nav>
