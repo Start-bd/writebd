@@ -205,46 +205,47 @@ const Blog = () => {
               <h2 id="featured-heading" className="sr-only">Featured Articles</h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {featuredPosts.map((post, index) => (
-                  <article
-                    key={index}
-                    className="group relative p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border border-border hover:border-primary/50 transition-all duration-300"
-                    itemScope
-                    itemType="https://schema.org/BlogPosting"
-                  >
-                    <meta itemProp="datePublished" content={post.dateISO} />
-                    <meta itemProp="inLanguage" content="en" />
-                    
-                    <span className="inline-block px-3 py-1 bg-primary text-primary-foreground text-xs font-medium rounded-full mb-4">
-                      Featured
-                    </span>
-                    
-                    <h3 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors" itemProp="headline">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-primary/80 mb-3" lang="bn" itemProp="alternativeHeadline">{post.titleBn}</p>
-                    
-                    <p className="text-muted-foreground mb-4" itemProp="description">{post.excerpt}</p>
-                    
-                    <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-4">
-                      <div className="flex items-center gap-1" itemProp="author" itemScope itemType="https://schema.org/Person">
-                        <User className="w-4 h-4" aria-hidden="true" />
-                        <span itemProp="name">{post.author}</span>
+                  <Link key={index} to={`/blog/${post.slug}`} className="block">
+                    <article
+                      className="group relative p-6 rounded-2xl bg-gradient-to-br from-primary/10 to-accent/10 border border-border hover:border-primary/50 transition-all duration-300 h-full"
+                      itemScope
+                      itemType="https://schema.org/BlogPosting"
+                    >
+                      <meta itemProp="datePublished" content={post.dateISO} />
+                      <meta itemProp="inLanguage" content="en" />
+                      
+                      <span className="inline-block px-3 py-1 bg-primary text-primary-foreground text-xs font-medium rounded-full mb-4">
+                        Featured
+                      </span>
+                      
+                      <h3 className="text-2xl font-bold mb-2 group-hover:text-primary transition-colors" itemProp="headline">
+                        {post.title}
+                      </h3>
+                      <p className="text-sm text-primary/80 mb-3" lang="bn" itemProp="alternativeHeadline">{post.titleBn}</p>
+                      
+                      <p className="text-muted-foreground mb-4" itemProp="description">{post.excerpt}</p>
+                      
+                      <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-4">
+                        <div className="flex items-center gap-1" itemProp="author" itemScope itemType="https://schema.org/Person">
+                          <User className="w-4 h-4" aria-hidden="true" />
+                          <span itemProp="name">{post.author}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Calendar className="w-4 h-4" aria-hidden="true" />
+                          <time dateTime={post.dateISO}>{post.date}</time>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="w-4 h-4" aria-hidden="true" />
+                          <span>{post.readTime}</span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-1">
-                        <Calendar className="w-4 h-4" aria-hidden="true" />
-                        <time dateTime={post.dateISO}>{post.date}</time>
-                      </div>
-                      <div className="flex items-center gap-1">
-                        <Clock className="w-4 h-4" aria-hidden="true" />
-                        <span>{post.readTime}</span>
-                      </div>
-                    </div>
-                    
-                    <Button variant="outline" className="group/btn" aria-label={`Read article: ${post.title}`}>
-                      Read Article
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" aria-hidden="true" />
-                    </Button>
-                  </article>
+                      
+                      <span className="inline-flex items-center text-primary font-medium group-hover:underline">
+                        Read Article
+                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                      </span>
+                    </article>
+                  </Link>
                 ))}
               </div>
             </section>
@@ -270,32 +271,33 @@ const Blog = () => {
               <h2 id="all-posts-heading" className="sr-only">All Blog Posts</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {regularPosts.map((post, index) => (
-                  <article
-                    key={index}
-                    className="group p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg"
-                    itemScope
-                    itemType="https://schema.org/BlogPosting"
-                  >
-                    <meta itemProp="datePublished" content={post.dateISO} />
-                    
-                    <span className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-medium rounded-full mb-4" itemProp="articleSection">
-                      {post.category}
-                    </span>
-                    
-                    <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors" itemProp="headline">
-                      {post.title}
-                    </h3>
-                    <p className="text-xs text-muted-foreground mb-3" lang="bn">{post.titleBn}</p>
-                    
-                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2" itemProp="description">{post.excerpt}</p>
-                    
-                    <footer className="flex items-center justify-between text-xs text-muted-foreground">
-                      <span itemProp="author" itemScope itemType="https://schema.org/Person">
-                        <span itemProp="name">{post.author}</span>
+                  <Link key={index} to={`/blog/${post.slug}`} className="block">
+                    <article
+                      className="group p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-lg h-full"
+                      itemScope
+                      itemType="https://schema.org/BlogPosting"
+                    >
+                      <meta itemProp="datePublished" content={post.dateISO} />
+                      
+                      <span className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-medium rounded-full mb-4" itemProp="articleSection">
+                        {post.category}
                       </span>
-                      <span>{post.readTime}</span>
-                    </footer>
-                  </article>
+                      
+                      <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors" itemProp="headline">
+                        {post.title}
+                      </h3>
+                      <p className="text-xs text-muted-foreground mb-3" lang="bn">{post.titleBn}</p>
+                      
+                      <p className="text-muted-foreground text-sm mb-4 line-clamp-2" itemProp="description">{post.excerpt}</p>
+                      
+                      <footer className="flex items-center justify-between text-xs text-muted-foreground">
+                        <span itemProp="author" itemScope itemType="https://schema.org/Person">
+                          <span itemProp="name">{post.author}</span>
+                        </span>
+                        <span>{post.readTime}</span>
+                      </footer>
+                    </article>
+                  </Link>
                 ))}
               </div>
             </section>
