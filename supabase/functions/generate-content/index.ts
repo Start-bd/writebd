@@ -147,9 +147,41 @@ serve(async (req) => {
 
     const { prompt, tone = "formal", type = "general" } = await req.json();
 
+    // Input validation constants
+    const MAX_PROMPT_LENGTH = 10000;
+    const allowedTones = ["formal", "casual", "friendly", "academic", "creative"];
+    const allowedTypes = ["general", "article", "blog", "email", "social", "essay", "assignment", "cv", "story", "caption", "translation", "grammar"];
+
     if (!prompt) {
       return new Response(
-        JSON.stringify({ error: "Prompt is required" }),
+        JSON.stringify({ error: "Prompt is required", errorBn: "প্রম্পট প্রয়োজন" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Validate prompt length
+    if (typeof prompt !== "string" || prompt.length > MAX_PROMPT_LENGTH) {
+      return new Response(
+        JSON.stringify({
+          error: `Prompt too long. Maximum ${MAX_PROMPT_LENGTH} characters allowed.`,
+          errorBn: `প্রম্পট খুব বড়। সর্বোচ্চ ${MAX_PROMPT_LENGTH} অক্ষর অনুমোদিত।`,
+        }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Validate tone parameter
+    if (tone && !allowedTones.includes(tone)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid tone specified", errorBn: "অবৈধ টোন নির্দিষ্ট করা হয়েছে" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    // Validate type parameter
+    if (type && !allowedTypes.includes(type)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid content type specified", errorBn: "অবৈধ কন্টেন্ট টাইপ নির্দিষ্ট করা হয়েছে" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
