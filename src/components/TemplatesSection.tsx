@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Star } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const templates = [
   {
@@ -81,20 +82,24 @@ const TemplatesSection = () => {
                 {template.description}
               </p>
               
-              <Button variant="ghost" size="sm" className="group/btn p-0 h-auto text-primary hover:text-primary/80">
-                Use Template
-                <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              </Button>
+              <Link to="/editor">
+                <Button variant="ghost" size="sm" className="group/btn p-0 h-auto text-primary hover:text-primary/80">
+                  Use Template
+                  <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
             </div>
           ))}
         </div>
 
         {/* View All CTA */}
         <div className="text-center mt-10">
-          <Button variant="outline" size="lg">
-            View All Templates
-            <ArrowRight className="w-4 h-4" />
-          </Button>
+          <Link to="/resources/templates">
+            <Button variant="outline" size="lg">
+              View All Templates
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
