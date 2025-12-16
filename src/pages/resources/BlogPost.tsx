@@ -292,10 +292,18 @@ const BlogPost = () => {
     }
     if (content.startsWith("1. ") || content.includes("\n1. ")) {
       const items = content.split("\n").filter(item => /^\d+\./.test(item));
+      
+      const renderBoldText = (text: string) => {
+        const parts = text.split(/\*\*(.*?)\*\*/g);
+        return parts.map((part, index) => 
+          index % 2 === 1 ? <strong key={index}>{part}</strong> : part
+        );
+      };
+      
       return (
         <ol className="list-decimal list-inside space-y-2 mb-4 text-muted-foreground">
           {items.map((item, i) => (
-            <li key={i} dangerouslySetInnerHTML={{ __html: item.replace(/^\d+\.\s*/, "").replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") }} />
+            <li key={i}>{renderBoldText(item.replace(/^\d+\.\s*/, ""))}</li>
           ))}
         </ol>
       );
