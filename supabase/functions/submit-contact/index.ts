@@ -1,5 +1,8 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { Resend } from "https://esm.sh/resend@2.0.0";
+
+const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -37,6 +40,34 @@ function getClientIP(req: Request): string {
          req.headers.get("x-real-ip") ||
          req.headers.get("cf-connecting-ip") ||
          "unknown";
+}
+
+async function sendNotificationEmail(name: string, email: string, subject: string, message: string) {
+  const adminEmail = "admin@writebd.com"; // Change this to your admin email
+  
+  try {
+    const emailResponse = await resend.emails.send({
+      from: "WriteBD Contact <onboarding@resend.dev>",
+      to: [adminEmail],
+      subject: `New Contact Form: ${subject}`,
+      html: `
+        <h2>New Contact Form Submission</h2>
+        <p><strong>From:</strong> ${name} (${email})</p>
+        <p><strong>Subject:</strong> ${subject}</p>
+        <hr />
+        <p><strong>Message:</strong></p>
+        <p>${message.replace(/\n/g, '<br>')}</p>
+        <hr />
+        <p style="color: #666; font-size: 12px;">This message was sent via the WriteBD contact form.</p>
+      `,
+    });
+    
+    console.log("Notification email sent:", emailResponse);
+    return { success: true, response: emailResponse };
+  } catch (error) {
+    console.error("Failed to send notification email:", error);
+    return { success: false, error };
+  }
 }
 
 serve(async (req) => {
@@ -114,6 +145,12 @@ serve(async (req) => {
         JSON.stringify({ error: "Failed to save message" }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
+    }
+
+    // Send email notification (non-blocking - don't fail if email fails)
+    const emailResult = await sendNotificationEmail(name.trim(), email.trim(), subject.trim(), message.trim());
+    if (!emailResult.success) {
+      console.warn("Email notification failed but message was saved");
     }
 
     console.log(`Contact message saved successfully from IP: ${clientIP}`);
