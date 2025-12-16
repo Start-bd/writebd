@@ -44,6 +44,39 @@ const contactSchema = z.object({
   message: z.string().trim().min(1, { message: "Message is required" }).max(2000, { message: "Message must be less than 2000 characters" })
 });
 
+const RATE_LIMIT_KEY = "contact_form_submissions";
+const RATE_LIMIT_MAX = 3;
+const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
+
+const getSubmissionTimestamps = (): number[] => {
+  try {
+    const stored = localStorage.getItem(RATE_LIMIT_KEY);
+    if (!stored) return [];
+    const timestamps = JSON.parse(stored) as number[];
+    const now = Date.now();
+    // Filter out timestamps older than the rate limit window
+    return timestamps.filter(ts => now - ts < RATE_LIMIT_WINDOW_MS);
+  } catch {
+    return [];
+  }
+};
+
+const addSubmissionTimestamp = () => {
+  const timestamps = getSubmissionTimestamps();
+  timestamps.push(Date.now());
+  localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(timestamps));
+};
+
+const checkRateLimit = (): { allowed: boolean; remainingSeconds: number } => {
+  const timestamps = getSubmissionTimestamps();
+  if (timestamps.length < RATE_LIMIT_MAX) {
+    return { allowed: true, remainingSeconds: 0 };
+  }
+  const oldestTimestamp = Math.min(...timestamps);
+  const remainingMs = RATE_LIMIT_WINDOW_MS - (Date.now() - oldestTimestamp);
+  return { allowed: false, remainingSeconds: Math.ceil(remainingMs / 1000) };
+};
+
 const Contact = () => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -77,6 +110,19 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    // Check rate limit first
+    const { allowed, remainingSeconds } = checkRateLimit();
+    if (!allowed) {
+      const minutes = Math.floor(remainingSeconds / 60);
+      const seconds = remainingSeconds % 60;
+      toast({
+        title: "Too many submissions",
+        description: `Please wait ${minutes > 0 ? `${minutes}m ` : ""}${seconds}s before submitting again.`,
+        variant: "destructive"
+      });
+      return;
+    }
+    
     if (!validateForm()) return;
     
     setIsSubmitting(true);
@@ -92,6 +138,9 @@ const Contact = () => {
         });
 
       if (error) throw error;
+
+      // Record successful submission for rate limiting
+      addSubmissionTimestamp();
 
       toast({
         title: "Message Sent!",
