@@ -128,18 +128,29 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const { error } = await supabase
-        .from('contact_messages')
-        .insert({
+      const response = await supabase.functions.invoke('submit-contact', {
+        body: {
           name: formData.name.trim(),
           email: formData.email.trim(),
           subject: formData.subject.trim(),
           message: formData.message.trim()
-        });
+        }
+      });
 
-      if (error) throw error;
+      if (response.error) {
+        // Check if it's a rate limit error from the edge function
+        if (response.error.message?.includes('429') || response.data?.error === 'Too many submissions') {
+          toast({
+            title: "Too many submissions",
+            description: response.data?.message || "Please wait a few minutes before submitting again.",
+            variant: "destructive"
+          });
+          return;
+        }
+        throw response.error;
+      }
 
-      // Record successful submission for rate limiting
+      // Record successful submission for client-side rate limiting backup
       addSubmissionTimestamp();
 
       toast({
