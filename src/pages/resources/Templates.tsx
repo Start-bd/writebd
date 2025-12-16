@@ -2,7 +2,13 @@ import { useState, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowRight, Star, FileText, Download, Eye, Search, Filter, CheckCircle2, Sparkles, Users, Clock } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { ArrowRight, Star, FileText, Download, Eye, Search, Filter, CheckCircle2, Sparkles, Users, Clock, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -154,6 +160,7 @@ const stats = [
 const Templates = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [previewTemplate, setPreviewTemplate] = useState<typeof templates[0] | null>(null);
 
   const filteredTemplates = useMemo(() => {
     return templates.filter((template) => {
@@ -363,7 +370,13 @@ const Templates = () => {
                     </ul>
                     
                     <div className="flex gap-2">
-                      <Button variant="outline" size="sm" className="flex-1" aria-label={`Preview ${template.title} template`}>
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="flex-1" 
+                        aria-label={`Preview ${template.title} template`}
+                        onClick={() => setPreviewTemplate(template)}
+                      >
                         <Eye className="w-4 h-4 mr-1" aria-hidden="true" />
                         Preview
                       </Button>
@@ -480,6 +493,98 @@ const Templates = () => {
 
         <Footer />
       </div>
+
+      {/* Template Preview Modal */}
+      <Dialog open={!!previewTemplate} onOpenChange={(open) => !open && setPreviewTemplate(null)}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          {previewTemplate && (
+            <>
+              <DialogHeader>
+                <div className="flex items-center gap-3 mb-2">
+                  <span className="inline-block px-3 py-1 bg-secondary text-secondary-foreground text-xs font-medium rounded-full">
+                    {previewTemplate.category}
+                  </span>
+                  {previewTemplate.popular && (
+                    <span className="inline-flex items-center gap-1 px-3 py-1 bg-primary text-primary-foreground text-xs font-medium rounded-full">
+                      <Star className="w-3 h-3 fill-current" />
+                      Popular
+                    </span>
+                  )}
+                </div>
+                <DialogTitle className="text-2xl">{previewTemplate.title}</DialogTitle>
+                <p className="text-primary/70 font-medium">{previewTemplate.titleBn}</p>
+              </DialogHeader>
+
+              <div className="space-y-6 mt-4">
+                {/* Stats */}
+                <div className="flex items-center gap-6 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-2">
+                    <Star className="w-4 h-4 fill-primary text-primary" />
+                    <span className="font-medium text-foreground">{previewTemplate.rating}</span> rating
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <Download className="w-4 h-4" />
+                    <span className="font-medium text-foreground">{previewTemplate.downloads}</span> downloads
+                  </span>
+                </div>
+
+                {/* Description */}
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground mb-2">Description</h3>
+                  <p className="text-muted-foreground">{previewTemplate.description}</p>
+                </div>
+
+                {/* Features */}
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground mb-3">Features Included</h3>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {previewTemplate.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Sample Preview */}
+                <div>
+                  <h3 className="text-sm font-semibold text-foreground mb-3">Template Preview</h3>
+                  <div className="bg-muted/50 border border-border rounded-lg p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <FileText className="w-8 h-8 text-primary/60" />
+                      <div>
+                        <p className="font-medium text-foreground">{previewTemplate.title}</p>
+                        <p className="text-xs text-muted-foreground">Ready to customize with AI</p>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <div className="h-3 bg-muted rounded w-full" />
+                      <div className="h-3 bg-muted rounded w-5/6" />
+                      <div className="h-3 bg-muted rounded w-4/6" />
+                      <div className="h-3 bg-muted rounded w-full mt-4" />
+                      <div className="h-3 bg-muted rounded w-3/4" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex gap-3 pt-4 border-t border-border">
+                  <Button variant="outline" className="flex-1" onClick={() => setPreviewTemplate(null)}>
+                    Close
+                  </Button>
+                  <Link to="/editor" className="flex-1">
+                    <Button className="w-full">
+                      Use This Template
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </>
   );
 };
