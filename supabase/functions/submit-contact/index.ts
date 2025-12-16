@@ -43,7 +43,7 @@ function getClientIP(req: Request): string {
 }
 
 async function sendNotificationEmail(name: string, email: string, subject: string, message: string) {
-  const adminEmail = "admin@writebd.com"; // Change this to your admin email
+  const adminEmail = "support@writebd.com";
   
   try {
     const emailResponse = await resend.emails.send({
