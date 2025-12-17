@@ -9,6 +9,46 @@ import Footer from "@/components/Footer";
 const categories = ["All", "SEO", "AI Tools", "Freelancing", "Writing Tips", "Social Media", "Content"];
 
 const blogPosts = [
+  // Pillar Post 1
+  {
+    title: "Best AI Writing Tools in Bangladesh 2024: Complete Guide",
+    titleBn: "বাংলাদেশে ২০২৪ সালের সেরা AI রাইটিং টুলস",
+    excerpt: "Discover the best AI writing tools for Bangladeshi content creators. Compare features, pricing, Bangla support, and more.",
+    author: "WriteBD Team",
+    date: "Dec 17, 2024",
+    dateISO: "2024-12-17",
+    readTime: "15 min read",
+    category: "AI Tools",
+    featured: true,
+    slug: "best-ai-writing-tools-bangladesh-2024",
+  },
+  // Pillar Post 2
+  {
+    title: "How to Write SEO Content in Bangla: Complete Guide 2024",
+    titleBn: "বাংলায় SEO কন্টেন্ট লেখা: সম্পূর্ণ গাইড",
+    excerpt: "Master Bangla SEO writing with keyword research, on-page optimization, and ranking strategies for Google Bangladesh.",
+    author: "WriteBD Team",
+    date: "Dec 17, 2024",
+    dateISO: "2024-12-17",
+    readTime: "12 min read",
+    category: "SEO",
+    featured: true,
+    slug: "bangla-seo-guide",
+  },
+  // Pillar Post 3
+  {
+    title: "Make Money with AI Writing in Bangladesh: 10 Proven Methods",
+    titleBn: "AI রাইটিং দিয়ে আয়: ১০টি প্রমাণিত পদ্ধতি",
+    excerpt: "Discover 10 proven ways to earn ৳50,000+/month using AI writing tools. From freelancing to blogging with real income examples.",
+    author: "WriteBD Team",
+    date: "Dec 17, 2024",
+    dateISO: "2024-12-17",
+    readTime: "18 min read",
+    category: "Freelancing",
+    featured: true,
+    slug: "make-money-ai-writing-bangladesh",
+  },
+  // Existing posts
   {
     title: "How to Write SEO-Friendly Blog Posts in Bangla",
     titleBn: "বাংলায় SEO-বান্ধব ব্লগ পোস্ট কীভাবে লিখবেন",
@@ -18,7 +58,7 @@ const blogPosts = [
     dateISO: "2024-12-05",
     readTime: "8 min read",
     category: "SEO",
-    featured: true,
+    featured: false,
     slug: "seo-friendly-blog-posts-bangla",
   },
   {
@@ -30,7 +70,7 @@ const blogPosts = [
     dateISO: "2024-12-03",
     readTime: "12 min read",
     category: "AI Tools",
-    featured: true,
+    featured: false,
     slug: "ai-writing-tools-bangladesh-guide",
   },
   {
