@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Users, FileText, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const Hero = () => {
@@ -17,22 +17,20 @@ const Hero = () => {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary border border-primary/20 mb-8 animate-fade-up">
             <Sparkles className="w-4 h-4 text-primary" />
             <span className="text-sm font-medium text-secondary-foreground">
-              AI-Powered Writing for Bangladesh
+              Bangladesh's #1 AI Writing Platform
             </span>
           </div>
 
           {/* Main Headline */}
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 animate-fade-up-delay-1">
-            Write Anything.{" "}
-            <span className="gradient-text">Faster. Smarter.</span>
-            <br />
-            With AI
+            Write Faster, Smarter, Better in{" "}
+            <span className="gradient-text">Bangla & English</span>
           </h1>
 
           {/* Subheadline */}
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-fade-up-delay-2">
-            Bangladesh's AI-powered writing platform for students, creators & businesses. 
-            Create blogs, essays, assignments, stories, and more in seconds.
+            Generate blogs, articles, social media posts, and marketing copy in seconds with advanced AI technology. 
+            Perfect for students, creators & businesses.
           </p>
 
           {/* CTA Buttons */}
@@ -40,7 +38,7 @@ const Hero = () => {
             <Button variant="hero" size="xl" className="w-full sm:w-auto group" asChild>
               <Link to="/editor">
                 <Zap className="w-5 h-5" />
-                Start Writing Free
+                Start Writing for Free
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
             </Button>
@@ -52,16 +50,16 @@ const Hero = () => {
           {/* Trust Indicators */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground animate-fade-up-delay-3">
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500" />
-              <span>No credit card required</span>
+              <Users className="w-4 h-4 text-primary" />
+              <span><strong className="text-foreground">50,000+</strong> Content Creators</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500" />
-              <span>10 free generations/day</span>
+              <FileText className="w-4 h-4 text-primary" />
+              <span><strong className="text-foreground">1M+</strong> Content Pieces</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500" />
-              <span>Bangla & English</span>
+              <Globe className="w-4 h-4 text-primary" />
+              <span><strong className="text-foreground">Bangla & English</strong></span>
             </div>
           </div>
         </div>

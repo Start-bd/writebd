@@ -1,8 +1,8 @@
 const stats = [
-  { value: "50K+", label: "Active Writers" },
-  { value: "1M+", label: "Words Generated" },
-  { value: "100+", label: "Templates" },
-  { value: "99%", label: "Satisfaction Rate" },
+  { value: "50,000+", label: "Content Creators" },
+  { value: "1M+", label: "Content Pieces Generated" },
+  { value: "10+", label: "AI Writing Tools" },
+  { value: "4.8/5", label: "User Rating" },
 ];
 
 const StatsSection = () => {
