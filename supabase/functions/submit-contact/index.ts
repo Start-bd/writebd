@@ -62,10 +62,37 @@ async function sendNotificationEmail(name: string, email: string, subject: strin
       `,
     });
     
-    console.log("Notification email sent:", emailResponse);
+    console.log("Admin notification email sent:", emailResponse);
     return { success: true, response: emailResponse };
   } catch (error) {
-    console.error("Failed to send notification email:", error);
+    console.error("Failed to send admin notification email:", error);
+    return { success: false, error };
+  }
+}
+
+async function sendUserConfirmationEmail(name: string, email: string, subject: string) {
+  try {
+    const emailResponse = await resend.emails.send({
+      from: "WriteBD <onboarding@resend.dev>",
+      to: [email],
+      subject: "We received your message - WriteBD",
+      html: `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #234CE3;">Thank you for contacting us, ${name}!</h2>
+          <p>We have received your message regarding:</p>
+          <p style="background: #f5f5f5; padding: 12px; border-radius: 6px; font-style: italic;">"${subject}"</p>
+          <p>Our team will review your inquiry and get back to you as soon as possible, typically within 24-48 hours.</p>
+          <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;" />
+          <p style="color: #666; font-size: 14px;">Best regards,<br/>The WriteBD Team</p>
+          <p style="color: #999; font-size: 12px;">This is an automated confirmation email. Please do not reply directly to this message.</p>
+        </div>
+      `,
+    });
+    
+    console.log("User confirmation email sent:", emailResponse);
+    return { success: true, response: emailResponse };
+  } catch (error) {
+    console.error("Failed to send user confirmation email:", error);
     return { success: false, error };
   }
 }
@@ -147,10 +174,17 @@ serve(async (req) => {
       );
     }
 
-    // Send email notification (non-blocking - don't fail if email fails)
-    const emailResult = await sendNotificationEmail(name.trim(), email.trim(), subject.trim(), message.trim());
-    if (!emailResult.success) {
-      console.warn("Email notification failed but message was saved");
+    // Send email notifications (non-blocking - don't fail if emails fail)
+    const [adminEmailResult, userEmailResult] = await Promise.all([
+      sendNotificationEmail(name.trim(), email.trim(), subject.trim(), message.trim()),
+      sendUserConfirmationEmail(name.trim(), email.trim(), subject.trim())
+    ]);
+    
+    if (!adminEmailResult.success) {
+      console.warn("Admin notification email failed but message was saved");
+    }
+    if (!userEmailResult.success) {
+      console.warn("User confirmation email failed but message was saved");
     }
 
     console.log(`Contact message saved successfully from IP: ${clientIP}`);
