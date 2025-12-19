@@ -9,33 +9,98 @@ const corsHeaders = {
 // Rate limiting configuration
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const RATE_LIMIT_MAX_REQUESTS = 20; // Max 20 requests per minute per IP
-const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
+const rateLimitStore = new Map<string, { count: number; resetTime: number; blockedCount: number }>();
 
-function checkRateLimit(identifier: string): { allowed: boolean; retryAfter?: number } {
+// Rate limit monitoring stats
+const rateLimitStats = {
+  totalRequests: 0,
+  blockedRequests: 0,
+  uniqueIPs: new Set<string>(),
+};
+
+function logRateLimitEvent(event: string, data: Record<string, unknown>) {
+  const logEntry = {
+    timestamp: new Date().toISOString(),
+    function: "generate-content",
+    event,
+    ...data,
+  };
+  console.log(`[RATE_LIMIT] ${JSON.stringify(logEntry)}`);
+}
+
+function checkRateLimit(identifier: string): { allowed: boolean; retryAfter?: number; requestCount?: number } {
   const now = Date.now();
   const record = rateLimitStore.get(identifier);
+  
+  rateLimitStats.totalRequests++;
+  rateLimitStats.uniqueIPs.add(identifier);
 
   if (!record || now > record.resetTime) {
-    rateLimitStore.set(identifier, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS });
-    return { allowed: true };
+    rateLimitStore.set(identifier, { count: 1, resetTime: now + RATE_LIMIT_WINDOW_MS, blockedCount: 0 });
+    return { allowed: true, requestCount: 1 };
   }
 
   if (record.count >= RATE_LIMIT_MAX_REQUESTS) {
     const retryAfter = Math.ceil((record.resetTime - now) / 1000);
-    return { allowed: false, retryAfter };
+    record.blockedCount++;
+    rateLimitStats.blockedRequests++;
+    
+    logRateLimitEvent("BLOCKED", {
+      ip: identifier.substring(0, 8) + "***", // Partially mask IP for privacy
+      requestCount: record.count,
+      blockedCount: record.blockedCount,
+      retryAfter,
+      windowRemaining: retryAfter,
+    });
+    
+    return { allowed: false, retryAfter, requestCount: record.count };
   }
 
   record.count++;
-  return { allowed: true };
+  
+  // Log when approaching limit (80% threshold)
+  if (record.count === Math.floor(RATE_LIMIT_MAX_REQUESTS * 0.8)) {
+    logRateLimitEvent("THRESHOLD_WARNING", {
+      ip: identifier.substring(0, 8) + "***",
+      requestCount: record.count,
+      limit: RATE_LIMIT_MAX_REQUESTS,
+      threshold: "80%",
+    });
+  }
+  
+  return { allowed: true, requestCount: record.count };
 }
 
-// Clean up old rate limit entries periodically
+// Clean up old rate limit entries and log stats periodically
 setInterval(() => {
   const now = Date.now();
+  let cleaned = 0;
+  
   for (const [key, value] of rateLimitStore.entries()) {
     if (now > value.resetTime) {
+      // Log if this IP was blocked during the window
+      if (value.blockedCount > 0) {
+        logRateLimitEvent("WINDOW_SUMMARY", {
+          ip: key.substring(0, 8) + "***",
+          totalRequests: value.count,
+          blockedAttempts: value.blockedCount,
+        });
+      }
       rateLimitStore.delete(key);
+      cleaned++;
     }
+  }
+  
+  // Log periodic stats every 5 minutes
+  if (rateLimitStats.totalRequests > 0) {
+    logRateLimitEvent("STATS", {
+      totalRequests: rateLimitStats.totalRequests,
+      blockedRequests: rateLimitStats.blockedRequests,
+      uniqueIPs: rateLimitStats.uniqueIPs.size,
+      blockRate: ((rateLimitStats.blockedRequests / rateLimitStats.totalRequests) * 100).toFixed(2) + "%",
+      activeTrackers: rateLimitStore.size,
+      cleanedEntries: cleaned,
+    });
   }
 }, 60 * 1000);
 
