@@ -9,11 +9,13 @@ import Index from "./pages/Index";
 import Editor from "./pages/Editor";
 import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
+import MyDocuments from "./pages/MyDocuments";
 import BlogWriter from "./pages/tools/BlogWriter";
 import EssayWriter from "./pages/tools/EssayWriter";
 import AssignmentHelper from "./pages/tools/AssignmentHelper";
-import CVResume from "./pages/tools/CVResume";
+import ResumeStudio from "./pages/tools/ResumeStudio";
 import GrammarChecker from "./pages/tools/GrammarChecker";
+import GovernmentLetters from "./pages/tools/GovernmentLetters";
 import StoryWriter from "./pages/tools/StoryWriter";
 import EmailWriter from "./pages/tools/EmailWriter";
 import SocialCaptions from "./pages/tools/SocialCaptions";
@@ -51,11 +53,13 @@ const App = () => (
               <Route path="/editor" element={<Editor />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/my-documents" element={<MyDocuments />} />
               <Route path="/tools/blog-writer" element={<BlogWriter />} />
               <Route path="/tools/essay-writer" element={<EssayWriter />} />
               <Route path="/tools/assignment-helper" element={<AssignmentHelper />} />
-              <Route path="/tools/cv-resume" element={<CVResume />} />
+              <Route path="/tools/cv-resume" element={<ResumeStudio />} />
               <Route path="/tools/grammar-checker" element={<GrammarChecker />} />
+              <Route path="/tools/government-letters" element={<GovernmentLetters />} />
               <Route path="/tools/story-writer" element={<StoryWriter />} />
               <Route path="/tools/email-writer" element={<EmailWriter />} />
               <Route path="/tools/social-captions" element={<SocialCaptions />} />

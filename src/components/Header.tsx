@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase, LogOut, User, History } from "lucide-react";
+import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase, LogOut, User, History, Folder, Stamp } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,6 +17,7 @@ const toolsMenu = [
   { label: "Assignment Helper", labelBn: "অ্যাসাইনমেন্ট হেল্পার", href: "/tools/assignment-helper", icon: GraduationCap },
   { label: "CV & Resume", labelBn: "সিভি ও রেজিউমে", href: "/tools/cv-resume", icon: FileUser },
   { label: "Grammar Checker", labelBn: "ব্যাকরণ পরীক্ষক", href: "/tools/grammar-checker", icon: SpellCheck },
+  { label: "Government Letters", labelBn: "সরকারি পত্র", href: "/tools/government-letters", icon: Stamp },
 ];
 
 const resourcesMenu = [
@@ -113,6 +114,12 @@ const Header = () => {
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
+                    <Link to="/my-documents" className="cursor-pointer">
+                      <Folder className="w-4 h-4 mr-2" />
+                      My Documents
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
                     <Link to="/dashboard" className="cursor-pointer">
                       <History className="w-4 h-4 mr-2" />
                       Dashboard
@@ -196,6 +203,12 @@ const Header = () => {
                     <div className="text-sm text-muted-foreground px-4 py-2">
                       Signed in as {user.email}
                     </div>
+                    <Button variant="ghost" className="justify-center" asChild>
+                      <Link to="/my-documents" onClick={() => setIsMenuOpen(false)}>
+                        <Folder className="w-4 h-4 mr-2" />
+                        My Documents
+                      </Link>
+                    </Button>
                     <Button variant="ghost" className="justify-center" asChild>
                       <Link to="/dashboard" onClick={() => setIsMenuOpen(false)}>
                         <History className="w-4 h-4 mr-2" />
