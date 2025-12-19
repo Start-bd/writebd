@@ -74,6 +74,98 @@ export type Database = {
         }
         Relationships: []
       }
+      documents: {
+        Row: {
+          content_json: Json | null
+          content_text: string | null
+          created_at: string
+          design_settings: Json | null
+          doc_type: string
+          id: string
+          language: string
+          template_id: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          content_json?: Json | null
+          content_text?: string | null
+          created_at?: string
+          design_settings?: Json | null
+          doc_type: string
+          id?: string
+          language?: string
+          template_id?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          content_json?: Json | null
+          content_text?: string | null
+          created_at?: string
+          design_settings?: Json | null
+          doc_type?: string
+          id?: string
+          language?: string
+          template_id?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "documents_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exports: {
+        Row: {
+          created_at: string
+          document_id: string
+          file_path: string
+          format: string | null
+          id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          document_id: string
+          file_path: string
+          format?: string | null
+          id?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          document_id?: string
+          file_path?: string
+          format?: string | null
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exports_document_id_fkey"
+            columns: ["document_id"]
+            isOneToOne: false
+            referencedRelation: "documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exports_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       generation_history: {
         Row: {
           content_type: string
@@ -115,21 +207,33 @@ export type Database = {
           created_at: string
           display_name: string | null
           email: string | null
+          full_name: string | null
           id: string
+          language_pref: string | null
+          location: string | null
+          phone: string | null
           updated_at: string
         }
         Insert: {
           created_at?: string
           display_name?: string | null
           email?: string | null
+          full_name?: string | null
           id: string
+          language_pref?: string | null
+          location?: string | null
+          phone?: string | null
           updated_at?: string
         }
         Update: {
           created_at?: string
           display_name?: string | null
           email?: string | null
+          full_name?: string | null
           id?: string
+          language_pref?: string | null
+          location?: string | null
+          phone?: string | null
           updated_at?: string
         }
         Relationships: []
