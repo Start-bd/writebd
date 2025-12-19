@@ -42,18 +42,15 @@ const AdminDashboard = () => {
       if (!user) return;
 
       try {
-        const { data, error } = await supabase
-          .from("user_roles")
-          .select("role")
-          .eq("user_id", user.id)
-          .eq("role", "admin")
-          .maybeSingle();
+        // Use server-side RPC function for admin verification
+        // This is more secure than client-side table queries
+        const { data, error } = await supabase.rpc("is_admin");
 
         if (error) {
           console.error("Error checking admin role:", error);
           setIsAdmin(false);
         } else {
-          setIsAdmin(!!data);
+          setIsAdmin(data === true);
         }
       } catch (err) {
         console.error("Error:", err);
