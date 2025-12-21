@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -11,6 +11,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuota } from "@/hooks/useQuota";
+import { useToolAnalytics } from "@/hooks/useToolAnalytics";
 import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -64,6 +65,7 @@ const AIToolPage = ({
   const { toast } = useToast();
   const { user, session } = useAuth();
   const { remaining, refresh: refreshQuota } = useQuota();
+  const { trackToolUsage } = useToolAnalytics();
   const [prompt, setPrompt] = useState("");
   const [content, setContent] = useState("");
   const [tone, setTone] = useState("formal");
@@ -101,6 +103,9 @@ const AIToolPage = ({
     setContent("");
     currentPromptRef.current = prompt;
     abortControllerRef.current = new AbortController();
+    
+    // Track tool usage for analytics
+    trackToolUsage(contentType, language, tone);
 
     const languageInstruction = isBangla 
       ? "Please respond entirely in Bengali (বাংলা). Use proper Bengali script and grammar."
