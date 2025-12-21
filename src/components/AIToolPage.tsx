@@ -16,6 +16,8 @@ import { supabase } from "@/integrations/supabase/client";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { QuotaDisplay } from "@/components/QuotaDisplay";
+import MetaTags from "@/components/SEO/MetaTags";
+import { ToolStructuredData, BreadcrumbStructuredData } from "@/components/SEO/StructuredData";
 import {
   Wand2,
   Copy,
@@ -49,6 +51,8 @@ interface AIToolPageProps {
   contentType: string;
   icon: React.ReactNode;
   tips?: { en: string[]; bn: string[] };
+  keywords?: string;
+  toolUrl?: string;
 }
 
 const AIToolPage = ({
@@ -61,6 +65,8 @@ const AIToolPage = ({
   contentType,
   icon,
   tips,
+  keywords,
+  toolUrl,
 }: AIToolPageProps) => {
   const { toast } = useToast();
   const { user, session } = useAuth();
@@ -317,8 +323,34 @@ const AIToolPage = ({
     setPrompt("");
   };
 
+  const currentUrl = toolUrl || `/tools/${contentType.replace(/_/g, '-')}`;
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      {/* SEO Meta Tags */}
+      <MetaTags
+        title={title}
+        titleBn={titleBn}
+        description={description}
+        descriptionBn={descriptionBn}
+        keywords={keywords || `${title}, AI writing tool, ${contentType}, WriteBD, Bangladesh`}
+        canonical={currentUrl}
+        language={isBangla ? "bn" : "en"}
+      />
+      <ToolStructuredData
+        name={title}
+        description={description}
+        url={currentUrl}
+        applicationCategory={`AI ${title}`}
+      />
+      <BreadcrumbStructuredData
+        items={[
+          { name: "Home", url: "/" },
+          { name: "Tools", url: "/tools" },
+          { name: title, url: currentUrl },
+        ]}
+      />
+
       <Header />
 
       <main className="flex-1 pt-24 pb-12">
