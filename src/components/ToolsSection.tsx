@@ -9,7 +9,12 @@ import {
   Languages, 
   CheckCircle,
   Feather,
-  Newspaper
+  Newspaper,
+  Heading,
+  Tags,
+  Sparkles,
+  Instagram,
+  Youtube
 } from "lucide-react";
 
 const tools = [
@@ -82,6 +87,41 @@ const tools = [
     description: "News & features",
     color: "bg-indigo-100 text-indigo-600",
     href: "/tools/article-writer",
+  },
+  {
+    icon: Heading,
+    title: "Headline Generator",
+    description: "Catchy headlines",
+    color: "bg-rose-100 text-rose-600",
+    href: "/tools/headline-generator",
+  },
+  {
+    icon: Tags,
+    title: "Meta Description",
+    description: "SEO meta tags",
+    color: "bg-sky-100 text-sky-600",
+    href: "/tools/meta-description",
+  },
+  {
+    icon: Sparkles,
+    title: "Blog Ideas",
+    description: "Content inspiration",
+    color: "bg-violet-100 text-violet-600",
+    href: "/tools/blog-ideas",
+  },
+  {
+    icon: Instagram,
+    title: "Instagram Captions",
+    description: "Engaging captions",
+    color: "bg-fuchsia-100 text-fuchsia-600",
+    href: "/tools/instagram-captions",
+  },
+  {
+    icon: Youtube,
+    title: "YouTube Script",
+    description: "Video scripts",
+    color: "bg-red-100 text-red-600",
+    href: "/tools/youtube-script",
   },
 ];
 
