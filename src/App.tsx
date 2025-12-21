@@ -26,6 +26,7 @@ import MetaDescriptionTool from "./pages/tools/MetaDescriptionTool";
 import BlogIdeasGenerator from "./pages/tools/BlogIdeasGenerator";
 import YouTubeScriptGenerator from "./pages/tools/YouTubeScriptGenerator";
 import InstagramCaptions from "./pages/tools/InstagramCaptions";
+import ToolsIndex from "./pages/tools/ToolsIndex";
 import Resources from "./pages/resources/Resources";
 import Templates from "./pages/resources/Templates";
 import Blog from "./pages/resources/Blog";
@@ -59,6 +60,7 @@ const App = () => (
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={<Dashboard />} />
               <Route path="/my-documents" element={<MyDocuments />} />
+              <Route path="/tools" element={<ToolsIndex />} />
               <Route path="/tools/blog-writer" element={<BlogWriter />} />
               <Route path="/tools/essay-writer" element={<EssayWriter />} />
               <Route path="/tools/assignment-helper" element={<AssignmentHelper />} />

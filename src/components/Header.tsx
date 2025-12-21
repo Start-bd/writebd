@@ -63,7 +63,14 @@ const Header = () => {
                 Tools
                 <ChevronDown className="w-4 h-4" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuContent align="start" className="w-56 max-h-80 overflow-y-auto">
+                <DropdownMenuItem asChild>
+                  <Link to="/tools" className="flex items-center gap-3 cursor-pointer font-medium text-primary">
+                    <Search className="w-4 h-4" />
+                    View All Tools
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
                 {toolsMenu.map((tool) => (
                   <DropdownMenuItem key={tool.href} asChild>
                     <Link to={tool.href} className="flex items-center gap-3 cursor-pointer">
