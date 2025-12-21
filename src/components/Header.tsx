@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase, LogOut, User, History, Folder, Stamp } from "lucide-react";
+import { Pen, Menu, X, ChevronDown, PenLine, BookOpen, GraduationCap, FileUser, SpellCheck, FileText, Newspaper, Lightbulb, Search, Briefcase, LogOut, User, History, Folder, Stamp, Heading, Tags, Sparkles, Instagram, Youtube } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -18,6 +18,11 @@ const toolsMenu = [
   { label: "CV & Resume", labelBn: "সিভি ও রেজিউমে", href: "/tools/cv-resume", icon: FileUser },
   { label: "Grammar Checker", labelBn: "ব্যাকরণ পরীক্ষক", href: "/tools/grammar-checker", icon: SpellCheck },
   { label: "Government Letters", labelBn: "সরকারি পত্র", href: "/tools/government-letters", icon: Stamp },
+  { label: "Headline Generator", labelBn: "শিরোনাম জেনারেটর", href: "/tools/headline-generator", icon: Heading },
+  { label: "Meta Description", labelBn: "মেটা বিবরণ", href: "/tools/meta-description", icon: Tags },
+  { label: "Blog Ideas", labelBn: "ব্লগ আইডিয়া", href: "/tools/blog-ideas", icon: Sparkles },
+  { label: "Instagram Captions", labelBn: "ইনস্টাগ্রাম ক্যাপশন", href: "/tools/instagram-captions", icon: Instagram },
+  { label: "YouTube Script", labelBn: "ইউটিউব স্ক্রিপ্ট", href: "/tools/youtube-script", icon: Youtube },
 ];
 
 const resourcesMenu = [
