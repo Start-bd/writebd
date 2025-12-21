@@ -269,7 +269,7 @@ serve(async (req) => {
     // Input validation constants
     const MAX_PROMPT_LENGTH = 10000;
     const allowedTones = ["formal", "casual", "friendly", "academic", "creative"];
-    const allowedTypes = ["general", "article", "blog", "email", "social", "essay", "assignment", "cv", "story", "caption", "translation", "grammar"];
+    const allowedTypes = ["general", "article", "blog", "email", "social", "essay", "assignment", "cv", "story", "caption", "translation", "grammar", "headline", "meta", "blogideas", "youtube", "instagram"];
 
     if (!prompt) {
       return new Response(

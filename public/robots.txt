@@ -1,14 +1,18 @@
 # WriteBD Robots.txt
 # https://writebd.com
+# Last updated: 2024-12-21
 
+# Google
 User-agent: Googlebot
 Allow: /
 Crawl-delay: 1
 
+# Bing
 User-agent: Bingbot
 Allow: /
 Crawl-delay: 1
 
+# Social Media Bots
 User-agent: Twitterbot
 Allow: /
 
@@ -18,11 +22,44 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
+User-agent: Pinterest
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+# AI Crawlers - Allow for visibility
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+# Default
 User-agent: *
 Allow: /
+
+# Disallowed paths - Protected areas
 Disallow: /api/
 Disallow: /dashboard
 Disallow: /admin/
+Disallow: /my-documents
+Disallow: /auth
 
-# Sitemap
+# Prevent crawling of search results and dynamic pages
+Disallow: /*?*
+Allow: /blog/*
+
+# Allow important static assets
+Allow: /favicon.jpg
+Allow: /sitemap.xml
+Allow: /robots.txt
+
+# Sitemap location
 Sitemap: https://writebd.com/sitemap.xml
+
+# Host
+Host: https://writebd.com
