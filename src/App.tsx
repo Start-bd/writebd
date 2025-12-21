@@ -21,6 +21,11 @@ import EmailWriter from "./pages/tools/EmailWriter";
 import SocialCaptions from "./pages/tools/SocialCaptions";
 import Translator from "./pages/tools/Translator";
 import ArticleWriter from "./pages/tools/ArticleWriter";
+import HeadlineGenerator from "./pages/tools/HeadlineGenerator";
+import MetaDescriptionTool from "./pages/tools/MetaDescriptionTool";
+import BlogIdeasGenerator from "./pages/tools/BlogIdeasGenerator";
+import YouTubeScriptGenerator from "./pages/tools/YouTubeScriptGenerator";
+import InstagramCaptions from "./pages/tools/InstagramCaptions";
 import Resources from "./pages/resources/Resources";
 import Templates from "./pages/resources/Templates";
 import Blog from "./pages/resources/Blog";
@@ -65,6 +70,11 @@ const App = () => (
               <Route path="/tools/social-captions" element={<SocialCaptions />} />
               <Route path="/tools/translator" element={<Translator />} />
               <Route path="/tools/article-writer" element={<ArticleWriter />} />
+              <Route path="/tools/headline-generator" element={<HeadlineGenerator />} />
+              <Route path="/tools/meta-description" element={<MetaDescriptionTool />} />
+              <Route path="/tools/blog-ideas" element={<BlogIdeasGenerator />} />
+              <Route path="/tools/youtube-script" element={<YouTubeScriptGenerator />} />
+              <Route path="/tools/instagram-captions" element={<InstagramCaptions />} />
               <Route path="/resources" element={<Resources />} />
               <Route path="/resources/templates" element={<Templates />} />
               <Route path="/resources/blog" element={<Blog />} />
