@@ -265,6 +265,47 @@ export type Database = {
         }
         Relationships: []
       }
+      tool_analytics: {
+        Row: {
+          created_at: string
+          id: string
+          ip_hash: string | null
+          language: string | null
+          session_id: string | null
+          tone: string | null
+          tool_name: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_hash?: string | null
+          language?: string | null
+          session_id?: string | null
+          tone?: string | null
+          tool_name: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_hash?: string | null
+          language?: string | null
+          session_id?: string | null
+          tone?: string | null
+          tool_name?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tool_analytics_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
