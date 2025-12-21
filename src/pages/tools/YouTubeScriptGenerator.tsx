@@ -12,6 +12,8 @@ const YouTubeScriptGenerator = () => {
       placeholderBn="আপনার ভিডিও বিষয়, টার্গেট দৈর্ঘ্য (৫ মিনিট, ১০ মিনিট) এবং মূল বার্তা বর্ণনা করুন..."
       contentType="youtube"
       icon={<Youtube className="w-6 h-6" />}
+      keywords="YouTube script generator, video script writer, AI YouTube tool, content creator tool, ইউটিউব স্ক্রিপ্ট, ভিডিও স্ক্রিপ্ট, WriteBD, Bangladesh YouTuber"
+      toolUrl="/tools/youtube-script"
       tips={{
         en: [
           "Specify video length (5, 10, 15 minutes)",

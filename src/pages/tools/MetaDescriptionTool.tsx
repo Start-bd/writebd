@@ -12,6 +12,8 @@ const MetaDescriptionTool = () => {
       placeholderBn="আপনার পেজের শিরোনাম, মূল কীওয়ার্ড এবং পেজ কন্টেন্টের সংক্ষিপ্ত সারাংশ লিখুন..."
       contentType="meta"
       icon={<Search className="w-6 h-6" />}
+      keywords="meta description generator, SEO meta tags, search engine optimization, meta description writer, মেটা ডেসক্রিপশন, SEO টুল, WriteBD, Bangladesh SEO"
+      toolUrl="/tools/meta-description"
       tips={{
         en: [
           "Include your target keyword naturally",

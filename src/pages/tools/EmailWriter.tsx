@@ -12,6 +12,8 @@ const EmailWriter = () => {
       placeholderBn="আপনার ইমেইলের উদ্দেশ্য, প্রাপক এবং মূল বিষয়গুলি বর্ণনা করুন..."
       contentType="email"
       icon={<Mail className="w-6 h-6" />}
+      keywords="email writer, AI email generator, professional email, business email writer, ইমেইল লেখক, পেশাদার ইমেইল, WriteBD, Bangladesh email writing"
+      toolUrl="/tools/email-writer"
       tips={{
         en: [
           "Specify the recipient (boss, client, colleague)",

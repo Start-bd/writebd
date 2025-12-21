@@ -12,6 +12,8 @@ const HeadlineGenerator = () => {
       placeholderBn="আপনার বিষয় বা কীওয়ার্ড লিখুন এবং কন্টেন্টের ধরন নির্দিষ্ট করুন (ব্লগ পোস্ট, সংবাদ নিবন্ধ, প্রোডাক্ট পেজ)..."
       contentType="headline"
       icon={<Heading className="w-6 h-6" />}
+      keywords="headline generator, AI headline tool, SEO headlines, title generator, হেডলাইন জেনারেটর, শিরোনাম তৈরি, WriteBD, Bangladesh SEO tool"
+      toolUrl="/tools/headline-generator"
       tips={{
         en: [
           "Include your main keyword or topic",

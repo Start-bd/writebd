@@ -12,6 +12,8 @@ const SocialCaptions = () => {
       placeholderBn="আপনার পোস্টের বিষয়বস্তু, প্ল্যাটফর্ম এবং আপনি যে বার্তা দিতে চান তা বর্ণনা করুন..."
       contentType="caption"
       icon={<MessageSquare className="w-6 h-6" />}
+      keywords="social media captions, AI caption generator, Facebook captions, Twitter captions, সোশ্যাল মিডিয়া ক্যাপশন, WriteBD, Bangladesh social media"
+      toolUrl="/tools/social-captions"
       tips={{
         en: [
           "Specify the platform (Instagram, Facebook, LinkedIn)",
