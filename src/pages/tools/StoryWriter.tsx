@@ -12,6 +12,8 @@ const StoryWriter = () => {
       placeholderBn="আপনার গল্পের ধারণা, ধরন, চরিত্র এবং পটভূমি বর্ণনা করুন..."
       contentType="story"
       icon={<Feather className="w-6 h-6" />}
+      keywords="story writer, AI story generator, creative writing, fiction writer, গল্প লেখক, বাংলা গল্প, WriteBD, Bangladesh creative writing"
+      toolUrl="/tools/story-writer"
       tips={{
         en: [
           "Include character names and personalities",

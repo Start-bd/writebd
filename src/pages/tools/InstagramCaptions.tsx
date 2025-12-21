@@ -12,6 +12,8 @@ const InstagramCaptions = () => {
       placeholderBn="আপনার ইনস্টাগ্রাম পোস্ট বর্ণনা করুন (ছবি/রিলস কন্টেন্ট, ব্র্যান্ড, মুড) এবং কী বার্তা শেয়ার করতে চান..."
       contentType="instagram"
       icon={<Instagram className="w-6 h-6" />}
+      keywords="Instagram captions, AI Instagram tool, hashtag generator, viral captions, ইনস্টাগ্রাম ক্যাপশন, হ্যাশট্যাগ জেনারেটর, WriteBD, Bangladesh Instagram"
+      toolUrl="/tools/instagram-captions"
       tips={{
         en: [
           "Describe your photo or reel content",

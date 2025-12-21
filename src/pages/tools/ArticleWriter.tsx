@@ -12,6 +12,8 @@ const ArticleWriter = () => {
       placeholderBn="নিবন্ধের বিষয়, দৃষ্টিভঙ্গি এবং মূল তথ্য বর্ণনা করুন..."
       contentType="article"
       icon={<Newspaper className="w-6 h-6" />}
+      keywords="article writer, AI article generator, news writer, feature story writer, আর্টিকেল লেখক, সংবাদ লেখক, WriteBD, Bangladesh article writing"
+      toolUrl="/tools/article-writer"
       tips={{
         en: [
           "Include the main topic and angle",

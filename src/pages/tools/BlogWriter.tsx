@@ -12,6 +12,8 @@ const BlogWriter = () => {
       placeholderBn="আপনার ব্লগের বিষয় বর্ণনা করুন, যেমন: 'বাংলাদেশের সেরা ১০টি পর্যটন স্থান নিয়ে একটি ব্লগ পোস্ট লিখুন' অথবা '২০২৪ সালে ফ্রিল্যান্সিং ক্যারিয়ার শুরু করার গাইড তৈরি করুন'"
       contentType="blog"
       icon={<PenLine className="w-8 h-8" />}
+      keywords="blog writer, AI blog generator, blog post writer, SEO blog writer, content creator tool, বাংলা ব্লগ রাইটার, WriteBD, Bangladesh blog writing"
+      toolUrl="/tools/blog-writer"
       tips={{
         en: [
           "Include your target keyword for better SEO",

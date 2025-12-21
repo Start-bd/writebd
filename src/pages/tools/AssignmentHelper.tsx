@@ -12,6 +12,8 @@ const AssignmentHelper = () => {
       placeholderBn="আপনার অ্যাসাইনমেন্ট বর্ণনা করুন, যেমন: 'বাংলাদেশের মুক্তিযুদ্ধ নিয়ে একটি রিপোর্ট লিখতে সাহায্য করুন' অথবা 'রবীন্দ্রনাথ ঠাকুরের বাংলা কবিতার বিশ্লেষণ তৈরি করুন'"
       contentType="assignment"
       icon={<GraduationCap className="w-8 h-8" />}
+      keywords="assignment helper, homework help, AI study assistant, academic writing, অ্যাসাইনমেন্ট হেল্পার, হোমওয়ার্ক সাহায্য, WriteBD, Bangladesh student helper"
+      toolUrl="/tools/assignment-helper"
       tips={{
         en: [
           "Include your class/grade level for appropriate content",

@@ -12,6 +12,8 @@ const BlogIdeasGenerator = () => {
       placeholderBn="আপনার নিশ, ইন্ডাস্ট্রি বা বিষয় এলাকা লিখুন (যেমন, 'বাংলাদেশে ডিজিটাল মার্কেটিং', 'স্বাস্থ্যকর রান্নার রেসিপি')..."
       contentType="blogideas"
       icon={<Lightbulb className="w-6 h-6" />}
+      keywords="blog ideas generator, content ideas, blog topic generator, AI content planner, ব্লগ আইডিয়া, কন্টেন্ট আইডিয়া, WriteBD, Bangladesh blog ideas"
+      toolUrl="/tools/blog-ideas"
       tips={{
         en: [
           "Specify your niche or industry clearly",

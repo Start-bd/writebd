@@ -12,6 +12,8 @@ const Translator = () => {
       placeholderBn="আপনি যে টেক্সট অনুবাদ করতে চান তা পেস্ট করুন এবং লক্ষ্য ভাষা নির্দিষ্ট করুন..."
       contentType="translation"
       icon={<Languages className="w-6 h-6" />}
+      keywords="translator, AI translator, Bangla to English, English to Bangla, অনুবাদক, বাংলা অনুবাদ, WriteBD, Bangladesh translation tool"
+      toolUrl="/tools/translator"
       tips={{
         en: [
           "Specify source and target languages",

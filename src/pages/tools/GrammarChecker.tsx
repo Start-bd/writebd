@@ -12,6 +12,8 @@ const GrammarChecker = () => {
       placeholderBn="পরীক্ষা করার জন্য আপনার টেক্সট পেস্ট করুন, যেমন: 'এই অনুচ্ছেদে ব্যাকরণ ত্রুটি পরীক্ষা করুন: বাংলাদেশ একটি সুন্দর দেশ এখানে অনেক নদী আর সবুজ মাঠ আছে...'"
       contentType="grammar"
       icon={<SpellCheck className="w-8 h-8" />}
+      keywords="grammar checker, AI grammar tool, spelling checker, punctuation checker, ব্যাকরণ পরীক্ষক, বানান সংশোধক, WriteBD, Bangladesh grammar tool"
+      toolUrl="/tools/grammar-checker"
       tips={{
         en: [
           "Paste your complete text for best results",
