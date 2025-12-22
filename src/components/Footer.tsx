@@ -5,16 +5,16 @@ const footerLinks = {
   tools: [
     { label: "Blog Writer", href: "/tools/blog-writer" },
     { label: "Essay Writer", href: "/tools/essay-writer" },
-    { label: "Assignment Helper", href: "/tools/assignment-helper" },
     { label: "CV & Resume", href: "/tools/cv-resume" },
     { label: "Grammar Checker", href: "/tools/grammar-checker" },
+    { label: "All Tools", href: "/tools" },
   ],
   resources: [
-    { label: "Templates", href: "/templates" },
-    { label: "Blog", href: "/blog" },
-    { label: "Writing Tips", href: "/blog/writing-tips" },
-    { label: "SEO Guide", href: "/blog/seo-guide" },
-    { label: "Freelancing BD", href: "/blog/freelancing" },
+    { label: "Templates", href: "/resources/templates" },
+    { label: "Blog", href: "/resources/blog" },
+    { label: "Writing Tips", href: "/resources/writing-tips" },
+    { label: "SEO Guide", href: "/resources/seo-guide" },
+    { label: "Freelancing BD", href: "/resources/freelancing-bd" },
   ],
   company: [
     { label: "About Us", href: "/about" },

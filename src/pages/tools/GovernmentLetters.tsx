@@ -15,6 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { downloadPDF } from '@/lib/pdf-export';
 import { letterTypes, defaultLetterData, LetterData } from '@/lib/government-letters';
 import { FileText, Download, Save, Eye, Plus, Trash2, Copy, ArrowLeft, ArrowRight } from 'lucide-react';
+import RelatedTools from '@/components/RelatedTools';
 
 const GovernmentLetters = () => {
   const { user } = useAuth();
@@ -427,6 +428,11 @@ const GovernmentLetters = () => {
               </Button>
             )}
           </div>
+        </div>
+        
+        {/* Related Tools */}
+        <div className="mt-8 max-w-3xl mx-auto">
+          <RelatedTools currentContentType="govt_letter" isBangla={data.language === 'bn'} />
         </div>
       </main>
       

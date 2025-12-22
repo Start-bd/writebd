@@ -18,6 +18,7 @@ import Footer from "@/components/Footer";
 import { QuotaDisplay } from "@/components/QuotaDisplay";
 import MetaTags from "@/components/SEO/MetaTags";
 import { ToolStructuredData, BreadcrumbStructuredData } from "@/components/SEO/StructuredData";
+import RelatedTools from "@/components/RelatedTools";
 import {
   Wand2,
   Copy,
@@ -527,6 +528,9 @@ const AIToolPage = ({
               </div>
             </div>
           </div>
+          
+          {/* Related Tools Section */}
+          <RelatedTools currentContentType={contentType} isBangla={isBangla} />
         </div>
       </main>
 
