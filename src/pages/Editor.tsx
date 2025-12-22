@@ -15,6 +15,7 @@ import { useQuota } from "@/hooks/useQuota";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { QuotaDisplay } from "@/components/QuotaDisplay";
+import RelatedTools from "@/components/RelatedTools";
 import {
   Wand2,
   Copy,
@@ -471,6 +472,9 @@ const Editor = () => {
               </div>
             </div>
           </div>
+          
+          {/* Related Tools */}
+          <RelatedTools currentContentType={contentType} isBangla={isBangla} />
         </div>
       </main>
 

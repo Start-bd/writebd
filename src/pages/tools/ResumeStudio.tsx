@@ -17,6 +17,7 @@ import { downloadPDF } from '@/lib/pdf-export';
 import { ResumeData, DesignSettings, defaultResumeData, defaultDesignSettings, templateConfigs } from '@/lib/resume-templates';
 import { OneColumnATS, TwoColumnSidebar, HeaderBar, TimelineLite, CardsBoxed } from '@/components/resume/templates';
 import { FileUser, Download, Save, Eye, Palette, Plus, Trash2 } from 'lucide-react';
+import RelatedTools from '@/components/RelatedTools';
 
 const ResumeStudio = () => {
   const { user } = useAuth();
@@ -303,6 +304,11 @@ const ResumeStudio = () => {
             </div>
           </div>
         )}
+        
+        {/* Related Tools */}
+        <div className="mt-8">
+          <RelatedTools currentContentType="cv" />
+        </div>
       </main>
       
       <Footer />
