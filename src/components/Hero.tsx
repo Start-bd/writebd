@@ -34,7 +34,7 @@ const Hero = () => {
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 animate-fade-up-delay-3">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8 animate-fade-up-delay-3">
             <Button variant="hero" size="xl" className="w-full sm:w-auto group" asChild>
               <Link to="/editor">
                 <Zap className="w-5 h-5" />
@@ -43,9 +43,21 @@ const Hero = () => {
               </Link>
             </Button>
             <Button variant="hero-outline" size="xl" className="w-full sm:w-auto" asChild>
-              <a href="#tools">Explore AI Tools</a>
+              <Link to="/tools">Explore AI Tools</Link>
             </Button>
           </div>
+
+          {/* Quick Links - SEO Internal Links */}
+          <nav className="flex flex-wrap items-center justify-center gap-3 mb-8 animate-fade-up-delay-3" aria-label="Quick access to popular tools">
+            <span className="text-sm text-muted-foreground">Popular:</span>
+            <Link to="/tools/blog-writer" className="text-sm text-primary hover:underline">Blog Writer</Link>
+            <span className="text-muted-foreground">•</span>
+            <Link to="/tools/essay-writer" className="text-sm text-primary hover:underline">Essay Writer</Link>
+            <span className="text-muted-foreground">•</span>
+            <Link to="/tools/cv-resume" className="text-sm text-primary hover:underline">Resume Builder</Link>
+            <span className="text-muted-foreground">•</span>
+            <Link to="/resources/templates" className="text-sm text-primary hover:underline">Templates</Link>
+          </nav>
 
           {/* Trust Indicators */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground animate-fade-up-delay-3">

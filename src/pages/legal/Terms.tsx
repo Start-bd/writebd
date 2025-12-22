@@ -1,9 +1,20 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Helmet } from "react-helmet-async";
 
 const Terms = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Terms of Service | WriteBD - AI Writing Platform Bangladesh</title>
+        <meta name="description" content="WriteBD Terms of Service. Read our terms for using the AI writing platform including acceptable use, content ownership, subscriptions, and more." />
+        <meta name="keywords" content="WriteBD terms, terms of service, AI writing terms, WriteBD policy, Bangladesh" />
+        <link rel="canonical" href="https://writebd.com/terms" />
+        <meta property="og:title" content="Terms of Service | WriteBD" />
+        <meta property="og:description" content="Read WriteBD's terms of service for using our AI writing platform." />
+        <meta property="og:url" content="https://writebd.com/terms" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <Header />
       
       <main className="pt-32 pb-16 px-4">

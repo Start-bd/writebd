@@ -9,6 +9,7 @@ import { Mail, Phone, MapPin, MessageCircle, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { z } from "zod";
+import { Helmet } from "react-helmet-async";
 
 const contactMethods = [
   {
@@ -172,8 +173,17 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Contact Us | WriteBD - AI Writing Platform Bangladesh</title>
+        <meta name="description" content="Contact WriteBD for support, feedback, or business inquiries. Get in touch via email, phone, or live chat. We reply within 24 hours." />
+        <meta name="keywords" content="WriteBD contact, AI writing support, WriteBD email, Bangladesh writing platform contact" />
+        <link rel="canonical" href="https://writebd.com/contact" />
+        <meta property="og:title" content="Contact Us | WriteBD" />
+        <meta property="og:description" content="Get in touch with WriteBD. We're here to help with any questions about our AI writing platform." />
+        <meta property="og:url" content="https://writebd.com/contact" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <Header />
-      
       <main>
         {/* Hero Section */}
         <section className="pt-32 pb-16 px-4">

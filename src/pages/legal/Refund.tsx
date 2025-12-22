@@ -2,10 +2,21 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 const Refund = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Refund Policy | WriteBD - AI Writing Platform Bangladesh</title>
+        <meta name="description" content="WriteBD refund policy. 7-day money-back guarantee on all paid subscriptions. Learn about our refund eligibility, process, and how to request a refund." />
+        <meta name="keywords" content="WriteBD refund, money back guarantee, subscription refund, WriteBD policy, Bangladesh" />
+        <link rel="canonical" href="https://writebd.com/refund" />
+        <meta property="og:title" content="Refund Policy | WriteBD" />
+        <meta property="og:description" content="7-day money-back guarantee on all paid subscriptions. Learn about our refund policy." />
+        <meta property="og:url" content="https://writebd.com/refund" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <Header />
       
       <main className="pt-32 pb-16 px-4">

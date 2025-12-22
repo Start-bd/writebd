@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { MapPin, Clock, Briefcase, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 const benefits = [
   "Competitive salary in BDT",
@@ -56,6 +57,16 @@ const openings = [
 const Careers = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Careers at WriteBD | Join Our AI Writing Team in Bangladesh</title>
+        <meta name="description" content="Join the WriteBD team! We're hiring developers, designers, and marketers. Remote-first culture, competitive salary, and stock options. Build the future of AI writing." />
+        <meta name="keywords" content="WriteBD careers, AI jobs Bangladesh, tech jobs Dhaka, startup jobs Bangladesh, remote work BD" />
+        <link rel="canonical" href="https://writebd.com/careers" />
+        <meta property="og:title" content="Careers at WriteBD" />
+        <meta property="og:description" content="Join our mission to democratize AI writing in Bangladesh. We're hiring!" />
+        <meta property="og:url" content="https://writebd.com/careers" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <Header />
       
       <main>

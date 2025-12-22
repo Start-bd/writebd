@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 const plans = [
   {
@@ -79,6 +80,16 @@ const faqs = [
 const Pricing = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Pricing Plans | WriteBD - AI Writing Platform Bangladesh</title>
+        <meta name="description" content="Affordable AI writing plans for Bangladesh. Free tier with 5 daily generations. Pro plan at ৳499/month with unlimited generations. Business plans available." />
+        <meta name="keywords" content="WriteBD pricing, AI writing cost, Bangladesh writing tool price, free AI writer, affordable content generator" />
+        <link rel="canonical" href="https://writebd.com/pricing" />
+        <meta property="og:title" content="Pricing Plans | WriteBD" />
+        <meta property="og:description" content="Simple, transparent pricing for AI writing in Bangladesh. Start free, upgrade when ready." />
+        <meta property="og:url" content="https://writebd.com/pricing" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <Header />
       
       <main>
