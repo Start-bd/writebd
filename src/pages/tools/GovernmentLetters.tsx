@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -92,6 +93,18 @@ const GovernmentLetters = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Government Letters Generator - সরকারি পত্র | WriteBD</title>
+        <meta name="description" content="Create professional government letters, official applications, and formal correspondence in Bangla and English. Free template-based letter generator for Bangladesh." />
+        <meta name="keywords" content="government letters, সরকারি পত্র, official letters, formal letters, Bangladesh, আবেদন পত্র, দরখাস্ত, WriteBD" />
+        <link rel="canonical" href="https://writebd.com/tools/government-letters" />
+        
+        <meta property="og:title" content="Government Letters Generator - সরকারি পত্র | WriteBD" />
+        <meta property="og:description" content="Create professional government letters and official applications in Bangla and English." />
+        <meta property="og:url" content="https://writebd.com/tools/government-letters" />
+        <meta property="og:type" content="website" />
+      </Helmet>
+      
       <Header />
       
       <main className="container mx-auto px-4 py-8 pt-24">

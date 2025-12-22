@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -277,6 +278,18 @@ const Editor = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <Helmet>
+        <title>AI Writing Editor - Free Content Generator | WriteBD</title>
+        <meta name="description" content="Create professional blog posts, essays, articles, and more with our free AI writing editor. Generate content in Bangla and English with customizable tones." />
+        <meta name="keywords" content="AI editor, content generator, blog writer, essay writer, AI writing tool, Bangla content, English content, WriteBD, Bangladesh" />
+        <link rel="canonical" href="https://writebd.com/editor" />
+        
+        <meta property="og:title" content="AI Writing Editor - Free Content Generator | WriteBD" />
+        <meta property="og:description" content="Create professional content with our free AI writing editor. Generate blogs, essays, articles in Bangla and English." />
+        <meta property="og:url" content="https://writebd.com/editor" />
+        <meta property="og:type" content="website" />
+      </Helmet>
+      
       <Header />
 
       <main className="flex-1 pt-24 pb-12">

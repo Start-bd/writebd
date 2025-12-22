@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Search, TrendingUp, Globe, Link as LinkIcon, BarChart3, FileText, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
@@ -99,17 +100,84 @@ const seoChecklist = [
 ];
 
 const SEOGuide = () => {
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "SEO Guide for Bangla Content Writers - Complete SEO Tutorial",
+    "description": "Learn how to optimize your Bangla content for search engines and drive organic traffic. Complete guide covering keyword research, on-page SEO, content quality, and link building.",
+    "author": {
+      "@type": "Organization",
+      "name": "WriteBD",
+      "url": "https://writebd.com"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "WriteBD",
+      "url": "https://writebd.com"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://writebd.com/resources/seo-guide"
+    }
+  };
+
+  const breadcrumbData = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://writebd.com" },
+      { "@type": "ListItem", "position": 2, "name": "Resources", "item": "https://writebd.com/resources" },
+      { "@type": "ListItem", "position": 3, "name": "SEO Guide", "item": "https://writebd.com/resources/seo-guide" }
+    ]
+  };
+
   return (
-    <div className="min-h-screen bg-background">
-      <Header />
+    <>
+      <Helmet>
+        <title>SEO Guide for Bangla Content Writers | Complete SEO Tutorial - WriteBD</title>
+        <meta name="description" content="Learn how to optimize your Bangla content for search engines. Complete guide covering keyword research, on-page SEO, content quality, technical SEO, and link building strategies." />
+        <meta name="keywords" content="SEO guide, Bangla SEO, keyword research, on-page SEO, link building, content optimization, SEO tutorial, Bangladesh SEO, বাংলা SEO গাইড" />
+        <link rel="canonical" href="https://writebd.com/resources/seo-guide" />
+        
+        <meta property="og:title" content="SEO Guide for Bangla Content Writers | WriteBD" />
+        <meta property="og:description" content="Learn how to optimize your Bangla content for search engines. Complete SEO guide." />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content="https://writebd.com/resources/seo-guide" />
+        <meta property="og:site_name" content="WriteBD" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="SEO Guide for Bangla Content Writers | WriteBD" />
+        <meta name="twitter:description" content="Complete SEO guide for Bangla content writers." />
+        
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(breadcrumbData)}
+        </script>
+      </Helmet>
       
-      <main className="pt-24 pb-16">
-        <div className="container mx-auto px-4">
-          {/* Hero Section */}
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              SEO <span className="gradient-text">Guide</span>
-            </h1>
+      <div className="min-h-screen bg-background">
+        <Header />
+        
+        <main className="pt-24 pb-16">
+          <div className="container mx-auto px-4">
+            {/* Breadcrumb */}
+            <nav aria-label="Breadcrumb" className="mb-8">
+              <ol className="flex items-center gap-2 text-sm text-muted-foreground">
+                <li><Link to="/" className="hover:text-primary transition-colors">Home</Link></li>
+                <li>/</li>
+                <li><Link to="/resources" className="hover:text-primary transition-colors">Resources</Link></li>
+                <li>/</li>
+                <li className="text-foreground font-medium" aria-current="page">SEO Guide</li>
+              </ol>
+            </nav>
+            
+            {/* Hero Section */}
+            <div className="text-center mb-16">
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">
+                SEO <span className="gradient-text">Guide</span>
+              </h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               SEO গাইড | Learn how to optimize your Bangla content for search engines and drive organic traffic.
             </p>
@@ -245,10 +313,11 @@ const SEOGuide = () => {
             </div>
           </div>
         </div>
-      </main>
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </>
   );
 };
 
