@@ -1,9 +1,20 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Helmet } from "react-helmet-async";
 
 const Privacy = () => {
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Privacy Policy | WriteBD - AI Writing Platform Bangladesh</title>
+        <meta name="description" content="WriteBD Privacy Policy. Learn how we collect, use, and protect your personal information. Your data security is our priority." />
+        <meta name="keywords" content="WriteBD privacy, privacy policy, data protection, AI writing privacy, Bangladesh" />
+        <link rel="canonical" href="https://writebd.com/privacy" />
+        <meta property="og:title" content="Privacy Policy | WriteBD" />
+        <meta property="og:description" content="Learn how WriteBD protects your personal information and data." />
+        <meta property="og:url" content="https://writebd.com/privacy" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <Header />
       
       <main className="pt-32 pb-16 px-4">
