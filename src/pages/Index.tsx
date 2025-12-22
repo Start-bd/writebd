@@ -82,10 +82,10 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>WriteBD - AI Writing Platform Bangladesh | Bangla & English Content Generator</title>
+        <title>WriteBD - AI Writing Tool Bangladesh | Bangla Writer</title>
         <meta name="description" content="Bangladesh's #1 AI writing platform. Generate blogs, articles, essays, social media posts in Bangla & English. 50,000+ creators trust WriteBD. Free to start!" />
         <meta name="keywords" content="AI writing tool Bangladesh, Bangla content generator, AI writer Bengali, blog writer BD, essay writer Bangladesh, content creation AI, বাংলা AI লেখা, কন্টেন্ট রাইটিং" />
-        <link rel="canonical" href="https://writebd.com" />
+        <link rel="canonical" href="https://writebd.com/" />
         
         {/* Open Graph */}
         <meta property="og:title" content="WriteBD - AI Writing Platform for Bangladesh" />
