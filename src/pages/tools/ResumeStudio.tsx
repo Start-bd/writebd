@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
@@ -86,6 +87,18 @@ const ResumeStudio = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Resume Studio - Free CV & Resume Builder | WriteBD</title>
+        <meta name="description" content="Create professional resumes and CVs with 20+ ATS-friendly templates. Free resume builder with live preview, PDF export, and customizable designs for Bangladesh job market." />
+        <meta name="keywords" content="resume builder, CV maker, free resume, ATS resume, professional CV, job application, Bangladesh resume, জীবনবৃত্তান্ত, সিভি তৈরি, WriteBD" />
+        <link rel="canonical" href="https://writebd.com/tools/cv-resume" />
+        
+        <meta property="og:title" content="Resume Studio - Free CV & Resume Builder | WriteBD" />
+        <meta property="og:description" content="Create professional resumes with 20+ ATS-friendly templates. Free resume builder for Bangladesh." />
+        <meta property="og:url" content="https://writebd.com/tools/cv-resume" />
+        <meta property="og:type" content="website" />
+      </Helmet>
+      
       <Header />
       
       <main className="container mx-auto px-4 py-8 pt-24">

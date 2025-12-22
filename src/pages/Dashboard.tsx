@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -161,6 +162,13 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <Helmet>
+        <title>Dashboard - Your AI Writing History | WriteBD</title>
+        <meta name="description" content="View your AI-generated content history, track daily usage, and manage your WriteBD account. Access all your blog posts, essays, and documents." />
+        <meta name="robots" content="noindex, nofollow" />
+        <link rel="canonical" href="https://writebd.com/dashboard" />
+      </Helmet>
+      
       <Header />
       <main className="pt-24 pb-16 container mx-auto px-4">
         {/* Header */}
