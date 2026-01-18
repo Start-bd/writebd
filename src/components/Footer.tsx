@@ -17,7 +17,8 @@ const footerLinks = {
     { label: "Freelancing BD", href: "/resources/freelancing-bd" },
   ],
   company: [
-    { label: "About Us", href: "/about" },
+    { label: "About WriteBD", href: "/about" },
+    { label: "About Start BD", href: "/start-bd" },
     { label: "Pricing", href: "/pricing" },
     { label: "Contact", href: "/contact" },
     { label: "Careers", href: "/careers" },
@@ -25,6 +26,7 @@ const footerLinks = {
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
+    { label: "Cookie Policy", href: "/cookies" },
     { label: "Refund Policy", href: "/refund" },
     { label: "Sitemap", href: "/sitemap" },
   ],
