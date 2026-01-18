@@ -28,7 +28,7 @@ const Refund = () => {
             <section>
               <h2 className="text-2xl font-semibold text-foreground mb-4">1. Overview</h2>
               <p className="text-muted-foreground">
-                At WriteBD, we want you to be completely satisfied with our service. This Refund Policy 
+                At WriteBD by Start BD, we want you to be completely satisfied with our service. This Refund Policy 
                 explains when and how you can receive a refund for your subscription payments.
               </p>
             </section>
@@ -108,8 +108,9 @@ const Refund = () => {
               <p className="text-muted-foreground">
                 If you have questions about refunds or need assistance, please contact us:<br />
                 Email: billing@writebd.com<br />
-                Phone: +880 1234-567890<br />
-                Hours: Monday-Friday, 9am-6pm BST
+                WriteBD by Start BD<br />
+                Dhaka, Bangladesh<br />
+                Hours: Saturday-Thursday, 9am-6pm BST
               </p>
             </section>
 
