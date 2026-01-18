@@ -26,7 +26,7 @@ const Terms = () => {
             <section>
               <h2 className="text-2xl font-semibold text-foreground mb-4">1. Acceptance of Terms</h2>
               <p className="text-muted-foreground">
-                By accessing or using WriteBD ("the Service"), you agree to be bound by these Terms of Service. 
+                By accessing or using WriteBD by Start BD ("the Service"), you agree to be bound by these Terms of Service. 
                 If you do not agree to these terms, please do not use our Service.
               </p>
             </section>
@@ -34,7 +34,7 @@ const Terms = () => {
             <section>
               <h2 className="text-2xl font-semibold text-foreground mb-4">2. Description of Service</h2>
               <p className="text-muted-foreground">
-                WriteBD is an AI-powered writing platform that helps users create content in English and Bengali. 
+                WriteBD by Start BD is an AI-powered writing platform that helps users create content in English and Bengali. 
                 The Service includes AI writing tools, templates, and content generation features.
               </p>
             </section>
@@ -84,7 +84,7 @@ const Terms = () => {
             <section>
               <h2 className="text-2xl font-semibold text-foreground mb-4">7. Limitation of Liability</h2>
               <p className="text-muted-foreground">
-                WriteBD is provided "as is" without warranties of any kind. We are not liable for any 
+                WriteBD by Start BD is provided "as is" without warranties of any kind. We are not liable for any 
                 indirect, incidental, or consequential damages arising from your use of the Service. 
                 AI-generated content may contain errors and should be reviewed before use.
               </p>
@@ -121,7 +121,8 @@ const Terms = () => {
               <p className="text-muted-foreground">
                 For questions about these Terms, contact us at:<br />
                 Email: legal@writebd.com<br />
-                Address: Gulshan-2, Road 45, Dhaka, Bangladesh
+                WriteBD by Start BD<br />
+                Dhaka, Bangladesh
               </p>
             </section>
           </div>

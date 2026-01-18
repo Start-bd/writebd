@@ -26,7 +26,7 @@ const Privacy = () => {
             <section>
               <h2 className="text-2xl font-semibold text-foreground mb-4">1. Introduction</h2>
               <p className="text-muted-foreground">
-                Welcome to WriteBD ("we," "our," or "us"). We are committed to protecting your privacy 
+                Welcome to WriteBD by Start BD ("we," "our," or "us"). We are committed to protecting your privacy 
                 and personal information. This Privacy Policy explains how we collect, use, disclose, 
                 and safeguard your information when you use our AI writing platform.
               </p>
@@ -114,7 +114,8 @@ const Privacy = () => {
               <p className="text-muted-foreground">
                 If you have any questions about this Privacy Policy, please contact us at:<br />
                 Email: privacy@writebd.com<br />
-                Address: Gulshan-2, Road 45, Dhaka, Bangladesh
+                WriteBD by Start BD<br />
+                Dhaka, Bangladesh
               </p>
             </section>
           </div>

@@ -129,7 +129,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-background/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-background/60">
-            © {new Date().getFullYear()} WriteBD.com. All rights reserved.
+            © {new Date().getFullYear()} WriteBD by Start BD. All rights reserved. সকল অধিকার সংরক্ষিত।
           </p>
           <p className="text-sm text-background/60">
             Made with ❤️ in Bangladesh
