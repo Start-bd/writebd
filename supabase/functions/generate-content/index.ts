@@ -239,10 +239,9 @@ serve(async (req) => {
     }
 
     const authHeader = req.headers.get("authorization");
-    const userId = extractUserIdFromToken(authHeader);
-
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const userId = await getVerifiedUserId(authHeader, supabaseUrl);
 
     // Check quota
     const quotaResult = await checkAndIncrementQuota(supabaseUrl, serviceRoleKey, userId, clientIp);
