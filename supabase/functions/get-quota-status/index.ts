@@ -161,7 +161,8 @@ serve(async (req) => {
     }
 
     const authHeader = req.headers.get("authorization");
-    const userId = extractUserIdFromToken(authHeader);
+    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const userId = await getVerifiedUserId(authHeader, supabaseUrl);
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
