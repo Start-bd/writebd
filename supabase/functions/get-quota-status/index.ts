@@ -104,7 +104,7 @@ setInterval(() => {
 
 const FREE_DAILY_LIMIT = 10;
 
-function extractUserIdFromToken(authHeader: string | null): string | null {
+async function getVerifiedUserId(authHeader: string | null, supabaseUrl: string): Promise<string | null> {
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     return null;
   }
@@ -118,11 +118,12 @@ function extractUserIdFromToken(authHeader: string | null): string | null {
   }
 
   try {
-    const parts = token.split(".");
-    if (parts.length !== 3) return null;
-
-    const payload = JSON.parse(atob(parts[1]));
-    return payload.sub || null;
+    const supabase = createClient(supabaseUrl, anonKey!, {
+      global: { headers: { Authorization: authHeader } },
+    });
+    const { data, error } = await supabase.auth.getUser();
+    if (error || !data?.user) return null;
+    return data.user.id;
   } catch {
     return null;
   }
@@ -160,9 +161,9 @@ serve(async (req) => {
     }
 
     const authHeader = req.headers.get("authorization");
-    const userId = extractUserIdFromToken(authHeader);
-
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
+    const userId = await getVerifiedUserId(authHeader, supabaseUrl);
+
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, serviceRoleKey);
 
