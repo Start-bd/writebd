@@ -79,6 +79,7 @@ const AIToolPage = ({
   const [language, setLanguage] = useState("en");
   const [isGenerating, setIsGenerating] = useState(false);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
+  const [creditsExhausted, setCreditsExhausted] = useState(false);
   const currentPromptRef = useRef("");
   const abortControllerRef = useRef<AbortController | null>(null);
 
