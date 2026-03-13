@@ -144,11 +144,16 @@ const AIToolPage = ({
       );
 
       if (!response.ok) {
-        const errorData = await response.json();
-        if (errorData.quotaExceeded) {
+        const errorData = await response.json().catch(() => ({}));
+        if (response.status === 402 || errorData.quotaExceeded) {
           setQuotaExceeded(true);
+          setCreditsExhausted(response.status === 402);
           refreshQuota();
-          throw new Error(isBangla ? errorData.errorBn : errorData.error);
+          throw new Error(
+            response.status === 402
+              ? (isBangla ? "AI ক্রেডিট শেষ হয়ে গেছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।" : "AI credits are currently exhausted. Please try again later.")
+              : (isBangla ? errorData.errorBn : errorData.error)
+          );
         }
         throw new Error(errorData.error || "Failed to generate content");
       }
