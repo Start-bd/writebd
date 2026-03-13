@@ -434,6 +434,20 @@ const AIToolPage = ({
                   </Select>
                 </div>
 
+                {/* Credits Exhausted Banner */}
+                {creditsExhausted && (
+                  <div className="mb-4 p-4 rounded-lg border border-destructive/30 bg-destructive/5 text-center">
+                    <p className="text-sm font-medium text-destructive">
+                      {isBangla ? "⚠️ AI ক্রেডিট সাময়িকভাবে শেষ হয়ে গেছে" : "⚠️ AI credits temporarily exhausted"}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-1">
+                      {isBangla 
+                        ? "আমাদের সার্ভার ক্রেডিট রিফিল হচ্ছে। অনুগ্রহ করে কিছুক্ষণ পরে আবার চেষ্টা করুন।" 
+                        : "Our server credits are being refilled. Please try again in a little while."}
+                    </p>
+                  </div>
+                )}
+
                 {isGenerating ? (
                   <Button
                     variant="destructive"
@@ -448,10 +462,12 @@ const AIToolPage = ({
                     variant="hero"
                     className="w-full"
                     onClick={generateContent}
-                    disabled={!prompt.trim() || quotaExceeded}
+                    disabled={!prompt.trim() || quotaExceeded || creditsExhausted}
                   >
                     <Wand2 className="w-4 h-4 mr-2" />
-                    {isBangla ? "কন্টেন্ট তৈরি করুন" : "Generate Content"}
+                    {creditsExhausted 
+                      ? (isBangla ? "সাময়িকভাবে অনুপলব্ধ" : "Temporarily Unavailable")
+                      : (isBangla ? "কন্টেন্ট তৈরি করুন" : "Generate Content")}
                   </Button>
                 )}
 
