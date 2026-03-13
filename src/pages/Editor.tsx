@@ -61,6 +61,7 @@ const Editor = () => {
   const [language, setLanguage] = useState("en");
   const [isGenerating, setIsGenerating] = useState(false);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
+  const [creditsExhausted, setCreditsExhausted] = useState(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
   const isBangla = language === "bn";
