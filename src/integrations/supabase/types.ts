@@ -243,7 +243,7 @@ export type Database = {
           action: string
           id: string
           performed_at: string
-          performed_by: string
+          performed_by: string | null
           role: Database["public"]["Enums"]["app_role"]
           target_user_id: string
         }
@@ -251,7 +251,7 @@ export type Database = {
           action: string
           id?: string
           performed_at?: string
-          performed_by: string
+          performed_by?: string | null
           role: Database["public"]["Enums"]["app_role"]
           target_user_id: string
         }
@@ -259,7 +259,7 @@ export type Database = {
           action?: string
           id?: string
           performed_at?: string
-          performed_by?: string
+          performed_by?: string | null
           role?: Database["public"]["Enums"]["app_role"]
           target_user_id?: string
         }
