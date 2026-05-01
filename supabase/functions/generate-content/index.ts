@@ -376,7 +376,10 @@ Guidelines:
   } catch (error) {
     console.error("Error in generate-content function:", error);
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error occurred" }),
+      JSON.stringify({
+        error: "An unexpected error occurred. Please try again.",
+        errorBn: "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }
