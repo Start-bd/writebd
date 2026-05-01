@@ -194,29 +194,8 @@ const AIToolPage = ({
         }
       }
 
-      // Save to history if user is logged in
-      if (user) {
-        const finalContent = await new Promise<string>((resolve) => {
-          // Small delay to ensure state is updated
-          setTimeout(() => {
-            const textArea = document.querySelector('textarea[readonly]') as HTMLTextAreaElement;
-            resolve(textArea?.value || "");
-          }, 100);
-        });
-        
-        if (finalContent) {
-          const wordCount = finalContent.trim().split(/\s+/).length;
-          await supabase.from("generation_history").insert({
-            user_id: user.id,
-            content_type: contentType,
-            prompt: currentPromptRef.current,
-            generated_content: finalContent,
-            tone,
-            language,
-            word_count: wordCount,
-          });
-        }
-      }
+      // History is recorded server-side by the edge function for logged-in users.
+
 
       refreshQuota();
       toast({
