@@ -370,13 +370,72 @@ Guidelines:
 
     console.log("Streaming response started");
 
+    // Tee the stream so we can capture the final content for history (logged-in users only)
+    if (userId && response.body) {
+      const [clientStream, captureStream] = response.body.tee();
+
+      (async () => {
+        try {
+          const reader = captureStream.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+          let fullContent = "";
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop() || "";
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed.startsWith("data:")) continue;
+              const data = trimmed.slice(5).trim();
+              if (!data || data === "[DONE]") continue;
+              try {
+                const parsed = JSON.parse(data);
+                const delta = parsed?.choices?.[0]?.delta?.content;
+                if (typeof delta === "string") fullContent += delta;
+              } catch {
+                // ignore non-JSON lines
+              }
+            }
+          }
+
+          if (fullContent.trim().length > 0) {
+            const wordCount = fullContent.trim().split(/\s+/).length;
+            const adminClient = createClient(supabaseUrl, serviceRoleKey);
+            const { error: histErr } = await adminClient.from("generation_history").insert({
+              user_id: userId,
+              content_type: type,
+              prompt,
+              generated_content: fullContent,
+              tone,
+              language: "en",
+              word_count: wordCount,
+            });
+            if (histErr) console.error("Failed to save generation history:", histErr);
+          }
+        } catch (err) {
+          console.error("Error capturing generation history stream:", err);
+        }
+      })();
+
+      return new Response(clientStream, {
+        headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
+      });
+    }
+
     return new Response(response.body, {
       headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
     });
   } catch (error) {
     console.error("Error in generate-content function:", error);
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error occurred" }),
+      JSON.stringify({
+        error: "An unexpected error occurred. Please try again.",
+        errorBn: "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }

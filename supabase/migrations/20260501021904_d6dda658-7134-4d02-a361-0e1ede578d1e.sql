@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Users can insert their own history" ON public.generation_history;
