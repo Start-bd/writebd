@@ -1,0 +1,51 @@
+# WriteBD
+
+> Bangladesh's #1 AI writing platform — generate blogs, essays, resumes, and social posts in Bangla and English.
+
+WriteBD (a Start BD product) helps students, creators, and businesses produce high-quality content in Bangla & English using AI. Free to start, with optional Pro and Business plans.
+
+## Pages
+
+- [Home](/): AI writing platform overview and featured tools.
+- [About](/about): Mission, team, and story behind WriteBD.
+- [Pricing](/pricing): Free, Pro (৳499/mo), and Business (৳1,999/mo) plans.
+- [Contact](/contact): Support, feedback, and business inquiries.
+- [Careers](/careers): Open roles at Start BD / WriteBD.
+- [Start BD](/start-bd): Parent company information.
+
+## Tools
+
+- [All Tools](/tools): Index of all 16 AI writing tools.
+- [Blog Writer](/tools/blog-writer): Long-form blog post generator.
+- [Essay Writer](/tools/essay-writer): Academic and general essay generator.
+- [Assignment Helper](/tools/assignment-helper): Student assignment writer.
+- [Resume Studio](/tools/cv-resume): ATS-friendly CV/resume builder.
+- [Grammar Checker](/tools/grammar-checker): Bangla & English grammar fixer.
+- [Story Writer](/tools/story-writer): Creative story generator.
+- [Email Writer](/tools/email-writer): Professional email drafts.
+- [Social Captions](/tools/social-captions): Captions for any platform.
+- [Instagram Captions](/tools/instagram-captions): Instagram-specific captions.
+- [Translator](/tools/translator): Bangla ↔ English translation.
+- [Article Writer](/tools/article-writer): News and feature articles.
+- [Headline Generator](/tools/headline-generator): Click-worthy headlines.
+- [Meta Description](/tools/meta-description): SEO meta descriptions.
+- [Blog Ideas](/tools/blog-ideas): Topic ideation.
+- [YouTube Script](/tools/youtube-script): Video scripts.
+- [Government Letters](/tools/government-letters): Official BD letter formats.
+
+## Resources
+
+- [Resources](/resources): Hub for guides and templates.
+- [Blog](/resources/blog): Tutorials on SEO, AI, and freelancing.
+- [Templates](/resources/templates): Reusable content templates.
+- [Writing Tips](/resources/writing-tips): Craft and style guidance.
+- [SEO Guide](/resources/seo-guide): Bangla SEO playbook.
+- [Freelancing BD](/resources/freelancing-bd): Earning with writing in Bangladesh.
+
+## Optional
+
+- [Terms](/terms): Terms of service.
+- [Privacy](/privacy): Privacy policy.
+- [Cookies](/cookies): Cookie policy.
+- [Refund](/refund): Refund policy.
+- [Sitemap](/sitemap): HTML sitemap.
