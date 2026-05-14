@@ -106,8 +106,8 @@ const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>About WriteBD - AI Writing Platform for Bangladesh | Our Story & Team</title>
-        <meta name="description" content="Learn about WriteBD's mission to democratize AI-powered writing for Bangladesh. Discover our story, values, and meet the team behind Bangladesh's leading AI writing platform." />
+        <title>About WriteBD — AI Writing Platform for Bangladesh</title>
+        <meta name="description" content="WriteBD's mission: democratize AI-powered writing for Bangladesh. Meet the team behind Bangladesh's leading Bangla & English AI writing platform." />
         <meta name="keywords" content="WriteBD about, AI writing Bangladesh, WriteBD team, Bengali AI writer, content creation platform, WriteBD mission, Dhaka startup" />
         <link rel="canonical" href={canonicalUrl} />
         

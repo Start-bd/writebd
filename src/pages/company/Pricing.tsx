@@ -78,6 +78,33 @@ const faqs = [
 ];
 
 const Pricing = () => {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "WriteBD AI Writing Platform",
+    description: "AI writing platform for Bangladesh with Bangla & English content generation.",
+    brand: { "@type": "Brand", name: "WriteBD" },
+    offers: plans.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      price: p.price.replace(/[^0-9]/g, "") || "0",
+      priceCurrency: "BDT",
+      description: p.description,
+      url: "https://writebd.com/pricing",
+      availability: "https://schema.org/InStock",
+    })),
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
@@ -89,6 +116,8 @@ const Pricing = () => {
         <meta property="og:description" content="Simple, transparent pricing for AI writing in Bangladesh. Start free, upgrade when ready." />
         <meta property="og:url" content="https://writebd.com/pricing" />
         <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
       </Helmet>
       <Header />
       

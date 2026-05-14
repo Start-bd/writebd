@@ -182,6 +182,29 @@ const Contact = () => {
         <meta property="og:description" content="Get in touch with WriteBD. We're here to help with any questions about our AI writing platform." />
         <meta property="og:url" content="https://writebd.com/contact" />
         <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: "WriteBD",
+          image: "https://writebd.com/favicon.jpg",
+          url: "https://writebd.com",
+          telephone: "+880-1234-567890",
+          email: "support@writebd.com",
+          priceRange: "৳০–৳1999",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Gulshan-2, Road 45",
+            addressLocality: "Dhaka",
+            addressRegion: "Dhaka",
+            addressCountry: "BD",
+          },
+          openingHoursSpecification: [{
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+            opens: "09:00",
+            closes: "18:00",
+          }],
+        })}</script>
       </Helmet>
       <Header />
       <main>
