@@ -11,6 +11,7 @@ import Footer from '@/components/Footer';
 import { FileText, Loader2, Mail, CheckCircle2, RefreshCw } from 'lucide-react';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
+import { lovable } from '@/integrations/lovable';
 
 const passwordSchema = z.string()
   .min(8, { message: "Password must be at least 8 characters" })
@@ -308,6 +309,50 @@ const Auth = () => {
             </CardDescription>
           </CardHeader>
           <CardContent>
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full mb-4"
+              disabled={isSubmitting}
+              onClick={async () => {
+                setIsSubmitting(true);
+                try {
+                  const result = await lovable.auth.signInWithOAuth('google', {
+                    redirect_uri: window.location.origin,
+                  });
+                  if (result.error) {
+                    toast({
+                      title: 'Google Sign-In Failed',
+                      description: result.error.message || 'Please try again.',
+                      variant: 'destructive',
+                    });
+                    setIsSubmitting(false);
+                    return;
+                  }
+                  if (result.redirected) return;
+                } catch (err) {
+                  toast({
+                    title: 'Error',
+                    description: 'Unable to sign in with Google.',
+                    variant: 'destructive',
+                  });
+                  setIsSubmitting(false);
+                }
+              }}
+            >
+              <svg className="mr-2 h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.45-1.68 4.25-5.5 4.25-3.31 0-6.01-2.74-6.01-6.13S8.69 6.09 12 6.09c1.88 0 3.14.8 3.86 1.49l2.63-2.53C16.85 3.55 14.63 2.6 12 2.6 6.87 2.6 2.73 6.74 2.73 12S6.87 21.4 12 21.4c6.94 0 9.15-4.87 9.15-7.36 0-.5-.05-.88-.12-1.24H12z"/>
+              </svg>
+              Continue with Google
+            </Button>
+            <div className="relative mb-4">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-card px-2 text-muted-foreground">Or</span>
+              </div>
+            </div>
             <form onSubmit={handleSubmit} className="space-y-4">
               {!isLogin && (
                 <div className="space-y-2">
