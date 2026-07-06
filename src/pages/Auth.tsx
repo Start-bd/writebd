@@ -11,6 +11,7 @@ import Footer from '@/components/Footer';
 import { FileText, Loader2, Mail, CheckCircle2, RefreshCw } from 'lucide-react';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
+import { lovable } from '@/integrations/lovable';
 
 const passwordSchema = z.string()
   .min(8, { message: "Password must be at least 8 characters" })
