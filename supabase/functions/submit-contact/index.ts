@@ -42,9 +42,22 @@ function getClientIP(req: Request): string {
          "unknown";
 }
 
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 async function sendNotificationEmail(name: string, email: string, subject: string, message: string) {
   const adminEmail = "support@writebd.com";
-  
+  const safeName = escapeHtml(name);
+  const safeEmail = escapeHtml(email);
+  const safeSubject = escapeHtml(subject);
+  const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
+
   try {
     const emailResponse = await resend.emails.send({
       from: "WriteBD Contact <onboarding@resend.dev>",
@@ -52,11 +65,11 @@ async function sendNotificationEmail(name: string, email: string, subject: strin
       subject: `New Contact Form: ${subject}`,
       html: `
         <h2>New Contact Form Submission</h2>
-        <p><strong>From:</strong> ${name} (${email})</p>
-        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>From:</strong> ${safeName} (${safeEmail})</p>
+        <p><strong>Subject:</strong> ${safeSubject}</p>
         <hr />
         <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
+        <p>${safeMessage}</p>
         <hr />
         <p style="color: #666; font-size: 12px;">This message was sent via the WriteBD contact form.</p>
       `,
@@ -71,6 +84,8 @@ async function sendNotificationEmail(name: string, email: string, subject: strin
 }
 
 async function sendUserConfirmationEmail(name: string, email: string, subject: string) {
+  const safeName = escapeHtml(name);
+  const safeSubject = escapeHtml(subject);
   try {
     const emailResponse = await resend.emails.send({
       from: "WriteBD <onboarding@resend.dev>",
@@ -78,9 +93,9 @@ async function sendUserConfirmationEmail(name: string, email: string, subject: s
       subject: "We received your message - WriteBD",
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #234CE3;">Thank you for contacting us, ${name}!</h2>
+          <h2 style="color: #234CE3;">Thank you for contacting us, ${safeName}!</h2>
           <p>We have received your message regarding:</p>
-          <p style="background: #f5f5f5; padding: 12px; border-radius: 6px; font-style: italic;">"${subject}"</p>
+          <p style="background: #f5f5f5; padding: 12px; border-radius: 6px; font-style: italic;">"${safeSubject}"</p>
           <p>Our team will review your inquiry and get back to you as soon as possible, typically within 24-48 hours.</p>
           <hr style="border: none; border-top: 1px solid #eee; margin: 24px 0;" />
           <p style="color: #666; font-size: 14px;">Best regards,<br/>The WriteBD Team</p>
