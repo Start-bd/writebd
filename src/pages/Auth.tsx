@@ -12,6 +12,7 @@ import { FileText, Loader2, Mail, CheckCircle2, RefreshCw } from 'lucide-react';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 import { lovable } from '@/integrations/lovable';
+import NoIndex from '@/components/SEO/NoIndex';
 
 const passwordSchema = z.string()
   .min(8, { message: "Password must be at least 8 characters" })
@@ -290,6 +291,7 @@ const Auth = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <NoIndex title="Sign in | WriteBD" />
       <Header />
       <main className="flex-1 flex items-center justify-center py-12 px-4">
         <Card className="w-full max-w-md">

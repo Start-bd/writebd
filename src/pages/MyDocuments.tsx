@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useAuth } from '@/hooks/useAuth';
+import NoIndex from '@/components/SEO/NoIndex';
 import { useDocuments, Document } from '@/hooks/useDocuments';
 import { FileUser, FileText, Folder, Search, Trash2, Copy, Download, Edit, Plus } from 'lucide-react';
 import {
@@ -80,6 +81,7 @@ const MyDocuments = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <NoIndex title="My Documents | WriteBD" />
       <Header />
       
       <main className="container mx-auto px-4 py-8 pt-24">
