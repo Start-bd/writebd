@@ -1,0 +1,5 @@
+DROP POLICY IF EXISTS "Anyone can submit contact messages" ON public.contact_messages;
+CREATE POLICY "Anyone can submit contact messages" ON public.contact_messages FOR INSERT TO public WITH CHECK (length(trim(name)) > 0 AND length(trim(name)) <= 100 AND length(trim(email)) > 3 AND length(trim(email)) <= 255 AND email ~* '^[^\s@]+@[^\s@]+\.[^\s@]+$' AND length(trim(subject)) > 0 AND length(trim(subject)) <= 200 AND length(trim(message)) > 0 AND length(trim(message)) <= 2000);
+
+DROP POLICY IF EXISTS "Anyone can insert tool analytics" ON public.tool_analytics;
+CREATE POLICY "Anyone can insert tool analytics" ON public.tool_analytics FOR INSERT TO public WITH CHECK (length(trim(tool_name)) > 0 AND length(tool_name) <= 100 AND (user_id IS NULL OR user_id = auth.uid()) AND (language IS NULL OR length(language) <= 10) AND (tone IS NULL OR length(tone) <= 50) AND (session_id IS NULL OR length(session_id) <= 100) AND (ip_hash IS NULL OR length(ip_hash) <= 50));
