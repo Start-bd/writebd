@@ -190,22 +190,27 @@ serve(async (req) => {
 
     const today = new Date().toISOString().split("T")[0];
 
-    let query = supabase
-      .from("daily_usage_quotas")
-      .select("generation_count")
-      .eq("usage_date", today);
+    // Never perform a privileged lookup keyed on a caller-controlled value:
+    // without a verified user and a platform-derived IP, return defaults
+    // without reading anyone's quota row.
+    let data: { generation_count?: number } | null = null;
 
-    if (userId) {
-      query = query.eq("user_id", userId);
-    } else {
-      query = query.eq("ip_address", clientIp);
-    }
+    if (userId || clientIp !== "unknown") {
+      let query = supabase
+        .from("daily_usage_quotas")
+        .select("generation_count")
+        .eq("usage_date", today);
 
-    const { data, error } = await query.maybeSingle();
+      query = userId
+        ? query.eq("user_id", userId)
+        : query.eq("ip_address", clientIp);
 
-    if (error) {
-      console.error("Error fetching quota:", error);
-      throw error;
+      const { data: row, error } = await query.maybeSingle();
+      if (error) {
+        console.error("Error fetching quota:", error);
+        throw error;
+      }
+      data = row;
     }
 
     const used = data?.generation_count || 0;
