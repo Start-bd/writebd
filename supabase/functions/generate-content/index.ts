@@ -212,10 +212,9 @@ serve(async (req) => {
   }
 
   try {
-    const clientIp =
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.headers.get("x-real-ip") ||
-      "unknown";
+    // Use the platform-derived IP (last x-forwarded-for entry, appended by the
+    // edge proxy) so a caller cannot choose which quota row to read or write.
+    const clientIp = getClientIp(req) ?? "unknown";
 
     // Check rate limit first
     const rateLimitResult = checkRateLimit(clientIp);
