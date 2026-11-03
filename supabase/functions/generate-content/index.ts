@@ -206,16 +206,38 @@ async function getVerifiedUserId(authHeader: string | null, supabaseUrl: string)
   }
 }
 
+// Same platform-derived IP rules as get-quota-status: only the last
+// x-forwarded-for entry (appended by the edge proxy) is used as a quota key,
+// never caller-supplied first entries.
+function isValidIp(value: string): boolean {
+  const v = value.trim();
+  if (/^(\d{1,3}\.){3}\d{1,3}$/.test(v)) return true; // IPv4
+  return v.includes(":") && v.length <= 45 && /^[0-9a-fA-F:.]+$/.test(v); // IPv6-ish
+}
+
+function getClientIp(req: Request): string | null {
+  const forwarded = req.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const entries = forwarded.split(",").map((e) => e.trim()).filter(Boolean);
+    const last = entries[entries.length - 1];
+    if (last && isValidIp(last)) return last;
+  }
+  const cf = req.headers.get("cf-connecting-ip");
+  if (cf && isValidIp(cf)) return cf;
+  const real = req.headers.get("x-real-ip");
+  if (real && isValidIp(real)) return real;
+  return null;
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
-    const clientIp =
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.headers.get("x-real-ip") ||
-      "unknown";
+    // Use the platform-derived IP (last x-forwarded-for entry, appended by the
+    // edge proxy) so a caller cannot choose which quota row to read or write.
+    const clientIp = getClientIp(req) ?? "unknown";
 
     // Check rate limit first
     const rateLimitResult = checkRateLimit(clientIp);
