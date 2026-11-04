@@ -131,10 +131,10 @@ const ToolsSection = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            AI Writing <span className="gradient-text">Tools</span>
+            Which <span className="gradient-text">AI Writing Tools</span> Can You Use?
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Everything you need to write faster and smarter. Choose a tool and start creating.
+            WriteBD includes 16 tools — blog writer, essay writer, resume builder, grammar checker, translator, and more. Pick a tool below, choose Bangla or English, and start creating in under a minute.
           </p>
         </div>
 

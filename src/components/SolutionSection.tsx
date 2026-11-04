@@ -39,11 +39,10 @@ const SolutionSection = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Meet Your <span className="gradient-text">AI Writing Assistant</span>
+            What Makes WriteBD the Right <span className="gradient-text">AI Writing Assistant?</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            WriteBD combines cutting-edge artificial intelligence with deep understanding of Bangla language and culture. 
-            Whether you're a blogger, student, entrepreneur, or marketer - we help you create professional content in minutes, not hours.
+            WriteBD is an AI writing assistant built for Bangladesh. It combines modern AI with deep understanding of Bangla language and culture, so bloggers, students, and businesses create professional content in minutes — not hours.
           </p>
         </div>
 

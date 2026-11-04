@@ -42,7 +42,7 @@ const ProblemSection = () => {
             Tired of Staring at a <span className="gradient-text">Blank Screen?</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            Every content creator in Bangladesh faces these challenges
+            Yes — slow writing, weak Bangla phrasing, and missed deadlines are the challenges nearly every Bangladeshi creator faces. WriteBD solves them: describe what you need in Bangla or English and get a polished draft in seconds.
           </p>
         </div>
 

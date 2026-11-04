@@ -47,10 +47,10 @@ const TemplatesSection = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Ready-to-Use <span className="gradient-text">Templates</span>
+            Need a Faster Start? Use <span className="gradient-text">Ready Templates</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Start with professionally crafted templates. Just fill in, let AI enhance, and export.
+            Every WriteBD plan includes professionally crafted templates for blogs, resumes, emails, and social posts. Pick one, fill in your details, let the AI polish it, and export in minutes.
           </p>
         </div>
 
