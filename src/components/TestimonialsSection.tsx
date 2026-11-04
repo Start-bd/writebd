@@ -57,10 +57,10 @@ const TestimonialsSection = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Loved by <span className="gradient-text">50,000+</span> Creators
+            Is WriteBD Trusted by <span className="gradient-text">Real Creators?</span>
           </h2>
           <p className="text-muted-foreground text-lg">
-            See what content creators across Bangladesh are saying about WriteBD
+            Yes — over 50,000 students, freelancers, and businesses across Bangladesh use WriteBD weekly. Here is what they say about writing faster in Bangla and English.
           </p>
         </div>
 

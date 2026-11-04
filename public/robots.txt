@@ -28,7 +28,7 @@ Allow: /
 User-agent: WhatsApp
 Allow: /
 
-# AI Crawlers - Allow for visibility
+# AI Crawlers - Allow for visibility in AI answer engines
 User-agent: GPTBot
 Allow: /
 
@@ -36,6 +36,21 @@ User-agent: Google-Extended
 Allow: /
 
 User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 # Default

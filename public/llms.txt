@@ -42,6 +42,18 @@ WriteBD (a Start BD product) helps students, creators, and businesses produce hi
 - [SEO Guide](/resources/seo-guide): Bangla SEO playbook.
 - [Freelancing BD](/resources/freelancing-bd): Earning with writing in Bangladesh.
 
+## Blog
+
+- [Best AI Writing Tools in Bangladesh](/blog/best-ai-writing-tools-bangladesh-2024): Comparison of the top AI writing tools for Bangladeshi creators.
+- [The Complete Bangla SEO Guide](/blog/bangla-seo-guide): Rank Bangla content on Google, step by step.
+- [Make Money with AI Writing in Bangladesh](/blog/make-money-ai-writing-bangladesh): Freelancing and income paths with AI writing.
+- [How to Write SEO-Friendly Blog Posts in Bangla](/blog/seo-friendly-blog-posts-bangla): Structure, keywords, and formatting for Bangla posts.
+- [AI Writing Tools in Bangladesh: Complete Guide](/blog/ai-writing-tools-bangladesh-guide): Practical guide to choosing and using AI writers.
+- [Freelancing as a Content Writer in Bangladesh](/blog/freelancing-content-writer-bangladesh): How to start and find clients.
+- [Common Grammar Mistakes in Bangla](/blog/common-grammar-mistakes-bangla): Fix the most frequent Bangla writing errors.
+- [Viral Facebook Content Strategies](/blog/viral-facebook-content-strategies): What makes posts spread in Bangladesh.
+- [YouTube Scriptwriting in Bangla & English](/blog/youtube-scriptwriting-bangla-english): Scripts that hold viewers.
+
 ## Optional
 
 - [Terms](/terms): Terms of service.
