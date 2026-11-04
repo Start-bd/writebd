@@ -12,52 +12,6 @@ import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
-  const organizationSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "WriteBD",
-    url: "https://writebd.com",
-    logo: "https://writebd.com/favicon.jpg",
-    description: "Bangladesh's #1 AI-powered writing platform for students, creators & businesses.",
-    foundingDate: "2024",
-    founders: [
-      {
-        "@type": "Person",
-        name: "WriteBD Team"
-      }
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: "BD",
-      addressLocality: "Dhaka"
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      contactType: "customer service",
-      email: "support@writebd.com",
-      availableLanguage: ["English", "Bengali"]
-    },
-    sameAs: [
-      "https://facebook.com/writebd",
-      "https://twitter.com/writebd",
-      "https://linkedin.com/company/writebd"
-    ]
-  };
-
-  const websiteSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "WriteBD",
-    url: "https://writebd.com",
-    description: "AI-powered writing platform for Bangladesh",
-    inLanguage: ["en", "bn"],
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://writebd.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string"
-    }
-  };
-
   const softwareAppSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -104,12 +58,6 @@ const Index = () => {
         <meta name="twitter:image" content="https://writebd.com/og-image.png" />
         
         {/* Structured Data */}
-        <script type="application/ld+json">
-          {JSON.stringify(organizationSchema)}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify(websiteSchema)}
-        </script>
         <script type="application/ld+json">
           {JSON.stringify(softwareAppSchema)}
         </script>
