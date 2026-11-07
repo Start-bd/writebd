@@ -11,13 +11,13 @@ const categories = ["All", "SEO", "AI Tools", "Freelancing", "Writing Tips", "So
 const blogPosts = [
   // Pillar Post 1
   {
-    title: "Best AI Writing Tools in Bangladesh 2024: Complete Guide",
-    titleBn: "বাংলাদেশে ২০২৪ সালের সেরা AI রাইটিং টুলস",
-    excerpt: "Discover the best AI writing tools for Bangladeshi content creators. Compare features, pricing, Bangla support, and more.",
+    title: "Best AI Writing Tools in Bangladesh: How to Choose",
+    titleBn: "বাংলাদেশে সেরা AI লেখার টুল বেছে নেবেন যেভাবে",
+    excerpt: "Compare AI writing tools for Bangladesh by Bangla quality, task fit, pricing, and exports. See WriteBD’s verified features and a practical selection checklist.",
     author: "WriteBD Team",
     date: "Dec 17, 2024",
     dateISO: "2024-12-17",
-    readTime: "15 min read",
+    readTime: "8 min read",
     category: "AI Tools",
     featured: true,
     slug: "best-ai-writing-tools-bangladesh-2024",

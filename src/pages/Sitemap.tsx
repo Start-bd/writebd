@@ -32,7 +32,7 @@ const sitemapData = {
     { name: "Freelancing BD", nameBn: "ফ্রিল্যান্সিং BD", href: "/resources/freelancing-bd" },
   ],
   "Blog Posts": [
-    { name: "Best AI Writing Tools Bangladesh 2024", nameBn: "বাংলাদেশের সেরা AI লেখার টুল ২০২৪", href: "/blog/best-ai-writing-tools-bangladesh-2024" },
+    { name: "Best AI Writing Tools in Bangladesh: How to Choose", nameBn: "বাংলাদেশে সেরা AI লেখার টুল বেছে নেবেন যেভাবে", href: "/blog/best-ai-writing-tools-bangladesh-2024" },
     { name: "Make Money with AI Writing", nameBn: "AI লেখা দিয়ে অর্থ উপার্জন", href: "/blog/make-money-ai-writing-bangladesh" },
     { name: "SEO Friendly Blog Posts in Bangla", nameBn: "বাংলায় SEO ফ্রেন্ডলি ব্লগ পোস্ট", href: "/blog/seo-friendly-blog-posts-bangla" },
     { name: "Bangla SEO Guide", nameBn: "বাংলা SEO গাইড", href: "/blog/bangla-seo-guide" },

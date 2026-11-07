@@ -255,7 +255,7 @@ const Editor = () => {
               padding-bottom: 20px;
               border-bottom: 2px solid #234CE3;
             }
-            .header h1 {
+            .header .brand {
               color: #234CE3;
               margin: 0;
             }
@@ -267,7 +267,7 @@ const Editor = () => {
         </head>
         <body>
           <div class="header">
-            <h1>WriteBD</h1>
+            <div class="brand">WriteBD</div>
             <p class="meta">${new Date().toLocaleDateString()} | ${wordCount} ${isBangla ? "শব্দ" : "words"}</p>
           </div>
           <div>${escapeHtml(content).replace(/\n/g, "<br>")}</div>
