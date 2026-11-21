@@ -12,6 +12,8 @@ interface BlogPostData {
   author: string;
   date: string;
   dateISO: string;
+  dateModified?: string;
+  dateModifiedLabel?: string;
   readTime: string;
   category: string;
   featured: boolean;
@@ -28,6 +30,8 @@ const blogPostsData: BlogPostData[] = [
     author: "WriteBD Team",
     date: "Dec 17, 2024",
     dateISO: "2024-12-17",
+    dateModified: "2026-11-21",
+    dateModifiedLabel: "Nov 21, 2026",
     readTime: "8 min read",
     category: "AI Tools",
     featured: true,
@@ -40,7 +44,7 @@ const blogPostsData: BlogPostData[] = [
       "## WriteBD: a Bangladesh-focused option for bilingual writing",
       "WriteBD is an AI writing platform for Bangla and English. Its published tool catalog includes dedicated pages for blog writing, essays, assignments, stories, emails, articles, social captions, translation, grammar checking, headlines, and other writing tasks. This makes it possible to start from a task-specific tool instead of describing every format from scratch.",
       "For blog drafts, the Blog Writer asks for a topic and target keyword and presents itself for SEO-oriented writing. Treat the generated text as a draft: check search intent, sources, keyword use, and originality yourself. The product’s available languages and tools are described on the site; do not assume that every tool has identical controls or export options.",
-      "WriteBD’s pricing page, checked November 6, 2026, lists a Free plan at ৳0 with five AI generations per day, basic templates, English and Bengali support, and TXT export. It lists Pro at ৳499 per month with unlimited generations and PDF and DOCX export, and Business at ৳1,999 per month. Plan features and availability can change, so confirm the live pricing page before making a purchase.",
+      "WriteBD’s pricing page, checked November 21, 2026, lists a Free plan at ৳0 with five AI generations per day, basic templates, English and Bengali support, and TXT export. It lists Pro at ৳499 per month with unlimited generations and PDF and DOCX export, and Business at ৳1,999 per month. Plan features and availability can change, so confirm the live pricing page before making a purchase.",
       "## Other kinds of tools to consider",
       "A general-purpose AI assistant may suit people who want one place to brainstorm, ask questions, and draft many kinds of text. A specialist writing service may be a better fit when you need a defined workflow, brand controls, team features, or integrations. Those capabilities, language quality, usage limits, and prices vary by provider and plan; check the provider’s current documentation rather than relying on old comparison tables.",
       "For Bangla-first work, test the exact variety and register your readers expect—formal Bengali for an official letter is different from a conversational caption. For English work, assess whether the tool follows your preferred spelling, reading level, and brand voice. If a provider advertises Bangla support, verify it with a real prompt before paying.",
@@ -366,6 +370,7 @@ const BlogPost = () => {
       name: post.author
     },
     datePublished: post.dateISO,
+    ...(post.dateModified ? { dateModified: post.dateModified } : {}),
     articleSection: post.category,
     inLanguage: ["en", "bn"],
     publisher: {
@@ -439,6 +444,7 @@ const BlogPost = () => {
         <meta property="og:url" content={`https://writebd.com/blog/${post.slug}`} />
         <meta property="article:author" content={post.author} />
         <meta property="article:published_time" content={post.dateISO} />
+        {post.dateModified && <meta property="article:modified_time" content={post.dateModified} />}
         
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post.title} />
@@ -480,8 +486,14 @@ const BlogPost = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4" />
-                  <time dateTime={post.dateISO}>{post.date}</time>
+                  <time dateTime={post.dateISO}>{post.dateModified ? `Published ${post.date}` : post.date}</time>
                 </div>
+                {post.dateModified && post.dateModifiedLabel && (
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4" />
+                    <time dateTime={post.dateModified}>Updated {post.dateModifiedLabel}</time>
+                  </div>
+                )}
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4" />
                   <span>{post.readTime}</span>
