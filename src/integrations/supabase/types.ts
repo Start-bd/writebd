@@ -24,6 +24,7 @@ export type Database = {
           read: boolean | null
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -54,6 +55,7 @@ export type Database = {
           usage_date: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           generation_count?: number
@@ -88,6 +90,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_json?: Json | null
           content_text?: string | null
@@ -133,6 +136,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_id: string
@@ -178,6 +182,7 @@ export type Database = {
           user_id: string
           word_count: number | null
         }
+        ComputedFields: never
         Insert: {
           content_type: string
           created_at?: string
@@ -214,6 +219,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -247,6 +253,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           target_user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           id?: string
@@ -276,6 +283,7 @@ export type Database = {
           tool_name: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -313,6 +321,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -339,7 +348,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
