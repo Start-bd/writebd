@@ -4,8 +4,13 @@ import Footer from "@/components/Footer";
 import { Helmet } from "react-helmet-async";
 
 const sitemapData = {
-  "AI Writing Tools": [
+  "Main Pages": [
+    { name: "Home", nameBn: "হোম", href: "/" },
+    { name: "Editor", nameBn: "এডিটর", href: "/editor" },
     { name: "All Tools", nameBn: "সব টুলস", href: "/tools" },
+    { name: "Sitemap", nameBn: "সাইটম্যাপ", href: "/sitemap" },
+  ],
+  "AI Writing Tools": [
     { name: "Blog Writer", nameBn: "ব্লগ রাইটার", href: "/tools/blog-writer" },
     { name: "Essay Writer", nameBn: "প্রবন্ধ লেখক", href: "/tools/essay-writer" },
     { name: "Article Writer", nameBn: "আর্টিকেল রাইটার", href: "/tools/article-writer" },
@@ -36,23 +41,24 @@ const sitemapData = {
     { name: "Make Money with AI Writing", nameBn: "AI লেখা দিয়ে অর্থ উপার্জন", href: "/blog/make-money-ai-writing-bangladesh" },
     { name: "SEO Friendly Blog Posts in Bangla", nameBn: "বাংলায় SEO ফ্রেন্ডলি ব্লগ পোস্ট", href: "/blog/seo-friendly-blog-posts-bangla" },
     { name: "Bangla SEO Guide", nameBn: "বাংলা SEO গাইড", href: "/blog/bangla-seo-guide" },
+    { name: "AI Writing Tools: A Complete Guide for Bangladeshi Writers", nameBn: "AI রাইটিং টুলস: বাংলাদেশি লেখকদের জন্য সম্পূর্ণ গাইড", href: "/blog/ai-writing-tools-bangladesh-guide" },
+    { name: "Freelancing as a Content Writer in Bangladesh", nameBn: "বাংলাদেশে কন্টেন্ট রাইটার হিসেবে ফ্রিল্যান্সিং", href: "/blog/freelancing-content-writer-bangladesh" },
+    { name: "10 Common Grammar Mistakes in Bangla Writing", nameBn: "বাংলা লেখায় ১০টি সাধারণ ব্যাকরণ ভুল", href: "/blog/common-grammar-mistakes-bangla" },
+    { name: "How to Create Viral Facebook Content", nameBn: "ভাইরাল ফেসবুক কন্টেন্ট কীভাবে তৈরি করবেন", href: "/blog/viral-facebook-content-strategies" },
+    { name: "YouTube Scriptwriting: Bangla vs English", nameBn: "ইউটিউব স্ক্রিপ্ট রাইটিং: বাংলা বনাম ইংরেজি", href: "/blog/youtube-scriptwriting-bangla-english" },
   ],
   "Company": [
     { name: "About Us", nameBn: "আমাদের সম্পর্কে", href: "/about" },
     { name: "Pricing", nameBn: "মূল্য", href: "/pricing" },
     { name: "Contact", nameBn: "যোগাযোগ", href: "/contact" },
     { name: "Careers", nameBn: "ক্যারিয়ার", href: "/careers" },
+    { name: "Start BD", nameBn: "স্টার্ট বিডি", href: "/start-bd" },
   ],
   "Legal": [
     { name: "Privacy Policy", nameBn: "গোপনীয়তা নীতি", href: "/privacy" },
     { name: "Terms of Service", nameBn: "সেবার শর্তাবলী", href: "/terms" },
     { name: "Refund Policy", nameBn: "রিফান্ড নীতি", href: "/refund" },
-  ],
-  "User Pages": [
-    { name: "Editor", nameBn: "এডিটর", href: "/editor" },
-    { name: "Login / Sign Up", nameBn: "লগইন / সাইন আপ", href: "/auth" },
-    { name: "Dashboard", nameBn: "ড্যাশবোর্ড", href: "/dashboard" },
-    { name: "My Documents", nameBn: "আমার ডকুমেন্ট", href: "/my-documents" },
+    { name: "Cookie Policy", nameBn: "কুকি নীতি", href: "/cookies" },
   ],
 };
 

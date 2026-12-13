@@ -19,6 +19,7 @@ import { QuotaDisplay } from "@/components/QuotaDisplay";
 import MetaTags from "@/components/SEO/MetaTags";
 import { ToolStructuredData, BreadcrumbStructuredData } from "@/components/SEO/StructuredData";
 import RelatedTools from "@/components/RelatedTools";
+import { Link } from "react-router-dom";
 import {
   Wand2,
   Copy,
@@ -341,6 +342,26 @@ const AIToolPage = ({
 
       <main className="flex-1 pt-24 pb-12">
         <div className="container mx-auto px-4 max-w-6xl">
+          <nav aria-label={isBangla ? "ব্রেডক্রাম্ব" : "Breadcrumb"} className="mb-6">
+            <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <li>
+                <Link to="/" className="hover:text-primary transition-colors">
+                  {isBangla ? "হোম" : "Home"}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link to="/tools" className="hover:text-primary transition-colors">
+                  {isBangla ? "টুলস" : "Tools"}
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li className="font-medium text-foreground" aria-current="page">
+                {isBangla ? titleBn : title}
+              </li>
+            </ol>
+          </nav>
+
           {/* Page Header */}
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 text-primary mb-4">

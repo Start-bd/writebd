@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -18,6 +18,7 @@ import { ResumeData, DesignSettings, defaultResumeData, defaultDesignSettings, t
 import { OneColumnATS, TwoColumnSidebar, HeaderBar, TimelineLite, CardsBoxed } from '@/components/resume/templates';
 import { FileUser, Download, Save, Eye, Palette, Plus, Trash2 } from 'lucide-react';
 import RelatedTools from '@/components/RelatedTools';
+import { BreadcrumbStructuredData } from '@/components/SEO/StructuredData';
 
 const ResumeStudio = () => {
   const { user } = useAuth();
@@ -99,10 +100,26 @@ const ResumeStudio = () => {
         <meta property="og:url" content="https://writebd.com/tools/cv-resume" />
         <meta property="og:type" content="website" />
       </Helmet>
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Home', url: '/' },
+          { name: 'Tools', url: '/tools' },
+          { name: 'Resume Studio', url: '/tools/cv-resume' },
+        ]}
+      />
       
       <Header />
       
       <main className="container mx-auto px-4 py-8 pt-24">
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <li><Link to="/" className="hover:text-primary transition-colors">Home (হোম)</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link to="/tools" className="hover:text-primary transition-colors">Tools (টুলস)</Link></li>
+            <li aria-hidden="true">/</li>
+            <li className="font-medium text-foreground" aria-current="page">Resume Studio (রিজিউমে স্টুডিও)</li>
+          </ol>
+        </nav>
         <div className="flex items-center gap-3 mb-6">
           <FileUser className="w-8 h-8 text-primary" />
           <div>

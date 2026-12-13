@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -16,6 +16,7 @@ import { downloadPDF } from '@/lib/pdf-export';
 import { letterTypes, defaultLetterData, LetterData } from '@/lib/government-letters';
 import { FileText, Download, Save, Eye, Plus, Trash2, Copy, ArrowLeft, ArrowRight } from 'lucide-react';
 import RelatedTools from '@/components/RelatedTools';
+import { BreadcrumbStructuredData } from '@/components/SEO/StructuredData';
 
 const GovernmentLetters = () => {
   const { user } = useAuth();
@@ -105,10 +106,26 @@ const GovernmentLetters = () => {
         <meta property="og:url" content="https://writebd.com/tools/government-letters" />
         <meta property="og:type" content="website" />
       </Helmet>
+      <BreadcrumbStructuredData
+        items={[
+          { name: 'Home', url: '/' },
+          { name: 'Tools', url: '/tools' },
+          { name: 'Government Letters', url: '/tools/government-letters' },
+        ]}
+      />
       
       <Header />
       
       <main className="container mx-auto px-4 py-8 pt-24">
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+            <li><Link to="/" className="hover:text-primary transition-colors">{data.language === 'bn' ? 'হোম' : 'Home'}</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link to="/tools" className="hover:text-primary transition-colors">{data.language === 'bn' ? 'টুলস' : 'Tools'}</Link></li>
+            <li aria-hidden="true">/</li>
+            <li className="font-medium text-foreground" aria-current="page">{data.language === 'bn' ? 'সরকারি পত্র' : 'Government Letters'}</li>
+          </ol>
+        </nav>
         <div className="flex items-center gap-3 mb-6">
           <FileText className="w-8 h-8 text-primary" />
           <div>
